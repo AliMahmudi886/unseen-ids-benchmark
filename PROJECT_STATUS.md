@@ -21,3 +21,9 @@
 - Implemented empirical pooled and worst-group threshold fitting on identical source benign scores. Three additional tests cover tied scores, fixed alert budgets and insufficient support. All 14 tests passed in the new checkout.
 - Found alternate institutional catalog records for [TON_IoT](https://doi.org/10.26190/5d7ac9bfe8487) and [UNSW-NB15](https://researchdata.edu.au/the-unsw-nb15-dataset/1957529). Catalog metadata does not establish file access or which terms apply to a particular file. No primary files acquired.
 - Next: obtain the network files and their group/ground-truth metadata, then verify release and run eligibility checks. No remote or empirical detector results.
+
+## Official folders visible on mobile
+
+- User-provided screenshots confirm top-level listings for TON_IoT and UNSW-NB15 in the official UNSW SharePoint site on mobile. TON_IoT shows processed data, ground truth, descriptions and a README. UNSW-NB15 shows CSV Files, Reports and a README.
+- Repeat desktop HTTP checks timed out for TON_IoT and returned HTTP 403 for UNSW-NB15. No file bytes or checksums obtained. The screenshots are external evidence and are not tracked.
+- Prioritize TON_IoT processed network tables and accompanying event/feature metadata, and UNSW-NB15 CSVs and reports. Verify file-level access before claiming acquisition.
