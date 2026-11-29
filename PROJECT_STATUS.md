@@ -14,3 +14,10 @@
 - Next: acquire approved network artifacts and terms, verify release hashes, reconstruct group provenance, implement release-specific adapters and determine eligible transfer folds. Treat UQ derivatives as a separate option.
 - No configured GitHub remote. Public release, full experiments, final paper and research presentation remain pending.
 - Verification: 11 synthetic tests passed with Python 3.12. Editable install succeeded. CLI inventory, verification and CSV inspection passed on temporary data, and verification rejected a modified file. Git ignore checks covered raw, processed, runs and results.
+
+## Follow-up in D:\Projects\Unseen-IDS-Research
+
+- Preserved the original checkout and cloned its Git history to the new project location.
+- Implemented empirical pooled and worst-group threshold fitting on identical source benign scores. Three additional tests cover tied scores, fixed alert budgets and insufficient support. All 14 tests passed in the new checkout.
+- Found alternate institutional catalog records for [TON_IoT](https://doi.org/10.26190/5d7ac9bfe8487) and [UNSW-NB15](https://researchdata.edu.au/the-unsw-nb15-dataset/1957529). Catalog metadata does not establish file access or which terms apply to a particular file. No primary files acquired.
+- Next: obtain the network files and their group/ground-truth metadata, then verify release and run eligibility checks. No remote or empirical detector results.
