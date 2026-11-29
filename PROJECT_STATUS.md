@@ -27,3 +27,7 @@
 - User-provided screenshots confirm top-level listings for TON_IoT and UNSW-NB15 in the official UNSW SharePoint site on mobile. TON_IoT shows processed data, ground truth, descriptions and a README. UNSW-NB15 shows CSV Files, Reports and a README.
 - Repeat desktop HTTP checks timed out for TON_IoT and returned HTTP 403 for UNSW-NB15. No file bytes or checksums obtained. The screenshots are external evidence and are not tracked.
 - Prioritize TON_IoT processed network tables and accompanying event/feature metadata, and UNSW-NB15 CSVs and reports. Verify file-level access before claiming acquisition.
+
+## Desktop VPN retest
+
+- Connected an existing OpenVPN Connect profile and verified the Connected state and active Windows adapter. Both official UNSW SharePoint folder requests returned HTTP 403 with the VPN active. The TON_IoT project landing page timed out in the desktop browser. No original files acquired.
