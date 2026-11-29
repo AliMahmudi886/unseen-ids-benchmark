@@ -18,6 +18,8 @@ def inventory(root: Path) -> list[dict[str, str | int]]:
                 raise ValueError(f"linked path in release: {path.relative_to(root)}")
         for name in sorted(files):
             path = folder / name
+            if path.suffix.lower() in {".crdownload", ".part", ".download", ".partial"}:
+                raise ValueError(f"incomplete download in release: {path.relative_to(root)}")
             if not path.is_file():
                 raise ValueError(f"non-regular asset: {path.relative_to(root)}")
             before = path.stat()

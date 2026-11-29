@@ -36,3 +36,9 @@
 
 - The official TON_IoT OneDrive folder loaded in the in-app desktop browser as a guest. Processed_Network_dataset lists 23 items, including Network_dataset_1.csv (displayed as 140 MB). Selected that file and attempted the site Download control. No browser download event or matching local file was verified. No release hash or full-data assertion.
 - Implemented paired target counts with explicit denominators for benign alert FPR and strict held-out-family recall. Kept any-alert counts independent. All 16 synthetic tests passed. No empirical model scores.
+
+## Acquisition follow-up and incomplete-file guard
+
+- The earlier browser download remains incomplete at 25,404,962 bytes. Its header is consistent with a TON_IoT network CSV. This is download diagnostic evidence only.
+- Reopened the official OneDrive folder and located Train_Test_datasets/Train_Test_Network_dataset/train_test_network.csv (displayed size 28.5 MB). Requested its download through OneDrive. No completed file was observed in Windows Downloads. A supplied sample can support ingestion checks before group provenance is established.
+- Inventory now rejects temporary download suffixes, including uppercase variants. All 17 synthetic tests passed, and the intended raw dataset path is covered by Git ignore. No complete source asset, checksum, training run or model result was recorded.

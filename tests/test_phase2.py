@@ -20,6 +20,13 @@ class InventoryTests(unittest.TestCase):
                 "sha256": hashlib.sha256(b"synthetic").hexdigest(),
             }])
 
+    def test_partial_browser_download_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "Unconfirmed.CRDOWNLOAD").write_bytes(b"synthetic")
+            with self.assertRaisesRegex(ValueError, "incomplete download"):
+                inventory(root)
+
     def test_empty_release_is_rejected(self):
         with tempfile.TemporaryDirectory() as directory:
             with self.assertRaisesRegex(ValueError, "no files"):
