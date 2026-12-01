@@ -65,3 +65,7 @@
 - Requested the official NF-ToN-IoT-v3 archive from UQ RDM. The page reached its redirect screen. A complete companion archive has not been verified on disk.
 - Audited all 2,365,424 NF-UNSW-NB15-v3 rows. Found 14,815 excess exact rows and zero reversed timestamps or disagreements between the binary label and the benign family indicator. The timestamp split excluded zero boundary-crossing flows. Local audit: runs/uq-nb15-integrity-audit.json.
 - Added reproducible exact-row deduplication to the temporal pilot and reran it (seed 17, 56,402 train, 61,231 test). ROC-AUC 0.95274, AP 0.79842, attack recall 33.031% and benign FPR 0.14537% at 0.5. Local JSON: runs/uq-temporal-pilot-deduplicated.json. Session independence and family/domain holdouts remain pending.
+
+## 2026-12-01 — Monitored UQ companion transfer
+
+- Retried the official NF-ToN-IoT-v3 Download control. The UQ tab reached the redirect state. A new browser partial appeared in Windows Downloads at 69,171 bytes. Its size and modification time did not change across observations 25 seconds apart. No complete ZIP was found. The partial was not imported or used for validation or evaluation.
