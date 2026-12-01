@@ -22,10 +22,10 @@ KEEP = 0.05
 SEED = 17
 
 
-def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None) -> dict:
+def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None, seed: int = SEED) -> dict:
     if hold_out_family is not None and not source_calibration:
         raise ValueError("family holdout requires an independent source calibration block")
-    random = Random(SEED)
+    random = Random(seed)
     by_split = {"train": ([], []), "test": ([], [])}
     if source_calibration:
         by_split["calibration"] = ([], [])
@@ -79,7 +79,7 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
     test, test_labels = by_split["test"]
     if set(train_labels) != {0, 1} or set(test_labels) != {0, 1}:
         raise ValueError("each pilot partition requires binary labels and both classes")
-    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, random_state=SEED))
+    model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, random_state=seed))
     model.fit(np.log1p(train), train_labels)
     scores = model.predict_proba(np.log1p(test))[:, 1]
     tn, fp, fn, tp = map(int, confusion_matrix(test_labels, scores >= 0.5, labels=[0, 1]).ravel())
@@ -89,7 +89,7 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
         "sklearn_version": sklearn_version,
         "features": FEATURES,
         "cutoff_milliseconds_utc": CUTOFF,
-        "seed": SEED,
+        "seed": seed,
         "sampling_probability": KEEP,
         "eligible": eligible,
         "excluded_boundary_flows": excluded,
@@ -150,6 +150,7 @@ if __name__ == "__main__":
     parser.add_argument("--deduplicate", action="store_true")
     parser.add_argument("--source-calibration", action="store_true")
     parser.add_argument("--hold-out-family")
+    parser.add_argument("--seed", type=int, default=SEED)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family, seed=args.seed), indent=2) + "\n", encoding="utf-8")

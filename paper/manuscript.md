@@ -46,6 +46,10 @@ We selected Exploits after examining the previous pilot's error breakdown. Exclu
 
 The full exploratory suite withheld each publisher attack family in turn using the same deduplicated February evaluation sample and seed 17. Macro recall of the excluded family was 31.52% at the fixed 0.5 threshold and 75.43% with individual thresholds calibrated under the nominal 1% January benign FPR budget. February benign FPR with source calibration ranged from 1.83% to 1.90%, exceeding the source budget in every fold. Calibrated recall ranged from 17/67 (25.37%) for Analysis to 86/86 for Shellcode. Worms contributed only six test records and therefore has the same macro weight despite substantially lower support. These runs share the same source and target time windows and are not independent replications.
 
+### Sensitivity to row sampling
+
+Across seeds 17, 31, and 73 (27 family–seed runs), mean macro held-out-family recall was 29.15% at the fixed 0.5 threshold and 73.39% under source calibration. Source benign FPR stayed at or below 1% in every run, while February benign FPR was 1.65–1.90%. Different seeds change the sampled rows within the same acquisition periods. Their variation measures sampling sensitivity and supplies no independent domain replication.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 

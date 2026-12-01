@@ -93,3 +93,9 @@
 - Ran the remaining eight publisher-family holdouts and aggregated all nine verified runs. Every fold had 61,231 February rows and seed 17. Source benign FPR met the nominal 1% budget in all folds; February benign FPR with those thresholds was 1.83–1.90%.
 - Macro held-out-family binary recall was 31.52% at 0.5 and 75.43% with source-calibrated thresholds. Results are descriptive because of the single release, shared temporal blocks and rare-family support. Summary: runs/uq-temporal-family-holdouts-summary.json.
 - The latest completed Downloads archive is still the identical UNSW duplicate. No complete TON_IoT release observed.
+
+## Sampling sensitivity across three seeds
+
+- Completed all 18 additional family holdouts for seeds 31 and 73. Verified 27 result files across three seeds. Mean macro held-out-family recall was 29.15% fixed and 73.39% source-calibrated. All source benign FPRs were at or below 1%; all February benign FPRs exceeded that budget (1.65–1.90%). Shared periods and overlapping samples preclude treating the 27 runs as independent.
+- Extended the CLI to accept a seed and summarize multiple seed folders. Output: runs/uq-temporal-family-holdouts-multiseed.json. All 17 tests passed; the multi-seed aggregator ran on the real outputs.
+- No complete TON_IoT archive appeared in Downloads. Cross-dataset and group-aware calibration experiments remain pending.
