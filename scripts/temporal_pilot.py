@@ -22,7 +22,9 @@ KEEP = 0.05
 SEED = 17
 
 
-def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False) -> dict:
+def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None) -> dict:
+    if hold_out_family is not None and not source_calibration:
+        raise ValueError("family holdout requires an independent source calibration block")
     random = Random(SEED)
     by_split = {"train": ([], []), "test": ([], [])}
     if source_calibration:
@@ -31,6 +33,7 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
     excluded = 0
     duplicates = 0
     test_families: list[str] = []
+    held_out_source_rows = 0
     seen: set[bytes] = set()
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream)
@@ -62,6 +65,9 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
                     duplicates += 1
                     continue
                 seen.add(fingerprint)
+            if hold_out_family is not None and split != "test" and row[family_index] == hold_out_family:
+                held_out_source_rows += 1
+                continue
             eligible[split] += 1
             if selected:
                 features, labels = by_split[split]
@@ -118,6 +124,11 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
                 "detected_fixed": int((scores[mask] >= 0.5).sum()),
                 "detected_source_calibrated": int((scores[mask] > threshold).sum()),
             }
+        if hold_out_family is not None:
+            if hold_out_family not in by_family:
+                raise ValueError("held-out family absent from sampled target attacks")
+            result["hold_out_family"] = hold_out_family
+            result["held_out_source_rows"] = held_out_source_rows
         result["source_calibration"] = {
             "start_milliseconds_utc": CALIBRATION_START,
             "benign_count": len(benign),
@@ -138,6 +149,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--deduplicate", action="store_true")
     parser.add_argument("--source-calibration", action="store_true")
+    parser.add_argument("--hold-out-family")
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family), indent=2) + "\n", encoding="utf-8")

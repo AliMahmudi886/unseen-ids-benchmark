@@ -81,3 +81,9 @@
 - Extended the temporal pilot to emit aggregate detections by publisher attack family. Family totals reconcile with the prior frozen run: 5,510 attacks, 1,868 fixed-threshold detections and 4,198 source-calibrated detections.
 - Exploits remained the largest source of calibrated misses (819 of 1,312). Analysis had 18 of 67 detected, and Worms had only six test records. Family numbers describe binary alerts, not family classification or unknown-family rejection.
 - The companion UQ download partial reached 192,887,484 bytes but had not changed since 10:27 local time at the 12:11 recheck. No verified complete archive.
+
+## Exploratory temporal family holdout
+
+- Selected Exploits after observing its large contribution to residual errors in the prior pilot. Removed 5,622 deduplicated Exploits records from January source eligibility before model fitting or calibration (300 sampled training rows). Kept the same 61,231 February test rows.
+- The holdout model alerted on 203 of 1,851 Exploits at 0.5 and 1,033 at the source-calibrated threshold 0.08334. February benign FPR at the calibrated threshold was 1.82875%. This measures binary alerting on a withheld family within one dataset, with one seed. Output: runs/uq-temporal-pilot-holdout-exploits.json.
+- The TON_IoT partial remained at 192,887,484 bytes. No completed companion release was located.
