@@ -42,3 +42,9 @@
 - The earlier browser download remains incomplete at 25,404,962 bytes. Its header is consistent with a TON_IoT network CSV. This is download diagnostic evidence only.
 - Reopened the official OneDrive folder and located Train_Test_datasets/Train_Test_Network_dataset/train_test_network.csv (displayed size 28.5 MB). Requested its download through OneDrive. No completed file was observed in Windows Downloads. A supplied sample can support ingestion checks before group provenance is established.
 - Inventory now rejects temporary download suffixes, including uppercase variants. All 17 synthetic tests passed, and the intended raw dataset path is covered by Git ignore. No complete source asset, checksum, training run or model result was recorded.
+
+## 2026-12-01 — UQ access and CSV completeness checks
+
+- Confirmed UQ's official NF-UNSW-NB15-v3 delivery page lists open access, a commercial-use restriction, and temporal metadata. The download remained on the redirect screen without a verified file. Legacy direct CSV URLs for the two v3 datasets returned 404. The UQ derivative remains a separate candidate track.
+- Added optional exact asset row-count validation to the streaming CSV checker to catch cleanly truncated files when a verified count is available. The 17 existing tests and an isolated matching/mismatching row count check passed.
+- No complete asset acquired or model run recorded.
