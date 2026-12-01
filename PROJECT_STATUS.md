@@ -104,3 +104,8 @@
 
 - Verified the publisher catalog's NF-ToN-IoT-v3 link resolves to UQ RDM record 343e2e8c-6e6e-4a0c-813d-a46acea1b7f4, distinct from UNSW archive A11964. No matching complete TON_IoT archive in Downloads.
 - Computed February Brier score 0.0435843 and 15-bin binary attack-probability ECE 0.0446014 on 61,231 flows. Verified the reliability-bin denominators reconcile with the test size. These describe probability reliability on the frozen exploratory UNSW pilot. Output: runs/uq-temporal-pilot-probability-reliability.json.
+
+## Companion release download retry
+
+- Opened official UQ RDM record 343e2e8c-6e6e-4a0c-813d-a46acea1b7f4 again. The browser displayed Loading dataset details throughout the retry and did not expose DOWNLOAD FILE. No new transfer could be confirmed.
+- Downloads still contains the validated UNSW archive and its identical duplicate; no completed TON_IoT archive was detected. No new cross-dataset metrics.
