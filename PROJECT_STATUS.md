@@ -99,3 +99,8 @@
 - Completed all 18 additional family holdouts for seeds 31 and 73. Verified 27 result files across three seeds. Mean macro held-out-family recall was 29.15% fixed and 73.39% source-calibrated. All source benign FPRs were at or below 1%; all February benign FPRs exceeded that budget (1.65–1.90%). Shared periods and overlapping samples preclude treating the 27 runs as independent.
 - Extended the CLI to accept a seed and summarize multiple seed folders. Output: runs/uq-temporal-family-holdouts-multiseed.json. All 17 tests passed; the multi-seed aggregator ran on the real outputs.
 - No complete TON_IoT archive appeared in Downloads. Cross-dataset and group-aware calibration experiments remain pending.
+
+## Probability reliability and release identity recheck
+
+- Verified the publisher catalog's NF-ToN-IoT-v3 link resolves to UQ RDM record 343e2e8c-6e6e-4a0c-813d-a46acea1b7f4, distinct from UNSW archive A11964. No matching complete TON_IoT archive in Downloads.
+- Computed February Brier score 0.0435843 and 15-bin binary attack-probability ECE 0.0446014 on 61,231 flows. Verified the reliability-bin denominators reconcile with the test size. These describe probability reliability on the frozen exploratory UNSW pilot. Output: runs/uq-temporal-pilot-probability-reliability.json.

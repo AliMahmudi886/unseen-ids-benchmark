@@ -50,6 +50,8 @@ The full exploratory suite withheld each publisher attack family in turn using t
 
 Across seeds 17, 31, and 73 (27 family–seed runs), mean macro held-out-family recall was 29.15% at the fixed 0.5 threshold and 73.39% under source calibration. Source benign FPR stayed at or below 1% in every run, while February benign FPR was 1.65–1.90%. Different seeds change the sampled rows within the same acquisition periods. Their variation measures sampling sensitivity and supplies no independent domain replication.
 
+The uncalibrated attack probabilities in the source-threshold temporal pilot had February Brier score 0.04358 and binary probability ECE 0.04460 with 15 equal-width bins on 61,231 sampled flows. Selecting an alert threshold does not alter the probabilities.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 

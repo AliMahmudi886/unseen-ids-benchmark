@@ -83,6 +83,22 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
     model.fit(np.log1p(train), train_labels)
     scores = model.predict_proba(np.log1p(test))[:, 1]
     tn, fp, fn, tp = map(int, confusion_matrix(test_labels, scores >= 0.5, labels=[0, 1]).ravel())
+    target_labels = np.asarray(test_labels)
+    reliability = []
+    bins = np.minimum((scores * 15).astype(int), 14)
+    for index in range(15):
+        mask = bins == index
+        if mask.any():
+            reliability.append({
+                "bin": index,
+                "count": int(mask.sum()),
+                "mean_attack_probability": float(scores[mask].mean()),
+                "observed_attack_rate": float(target_labels[mask].mean()),
+            })
+    attack_ece = sum(
+        item["count"] * abs(item["mean_attack_probability"] - item["observed_attack_rate"])
+        for item in reliability
+    ) / len(test_labels)
     result = {
         "scope": "exploratory UQ NF-UNSW-NB15-v3 binary temporal pilot",
         "model": "standardized log1p logistic regression",
@@ -99,6 +115,9 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
         "attack_prevalence_test": (tp + fn) / len(test),
         "roc_auc": roc_auc_score(test_labels, scores),
         "average_precision": average_precision_score(test_labels, scores),
+        "attack_probability_brier": float(np.mean((scores - target_labels) ** 2)),
+        "attack_probability_ece_15_bins": attack_ece,
+        "attack_probability_reliability_15_bins": reliability,
         "threshold": 0.5,
         "confusion": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
         "benign_fpr": fp / (tn + fp),
