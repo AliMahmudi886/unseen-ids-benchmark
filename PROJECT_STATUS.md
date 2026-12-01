@@ -121,3 +121,10 @@
 - Counted all 27,520,260 TON_IoT flow starts across seven UTC dates. Trained on April 23–25, calibrated with benign April 26, tested locally on April 27–29 and externally on UNSW. Seed 17; source and target row multiplicity retained. Excluded 53 source flows crossing role boundaries.
 - Reverse transfer on 70,939 UNSW flows: AUROC 0.20119, AP 0.03176, benign FPR 66.14995%, and attack recall 15.03700% at the source threshold. Source calibration FPR was 0.96289%; same-release temporal AUROC was 0.88631. Outputs: runs/uq-ton-to-unsw-transfer.json and runs/ton-utc-day-counts.json.
 - Reconciled denominators, ran all 17 tests, and verified raw data and run files remain ignored. Next: verify event grouping and deduplication policy, rerun directional controls across seeds, then evaluate strict held-out-family and group-aware calibration.
+
+## Matched bidirectional transfer and group provenance audit
+
+- Both NetFlow v3 archives lack per-flow capture or event identifiers. The publisher describes merging capture outputs and labeling by timestamps and 5-tuples. Original UNSW event tables provide a candidate join, but the join and benign group independence remain unverified. The temporal partitions share 38 endpoint addresses in UNSW and 889 in TON_IoT between train and local test.
+- Deduplicated both complete releases before sampling using the same full CSV-line key. Removed 14,815 excess rows in UNSW and 1,816,137 in TON_IoT. No release timestamp overlap. Excluded 2 and 53 flows crossing source role boundaries, respectively.
+- Completed six matched-budget transfer runs, directions UNSW-to-TON and TON-to-UNSW with seeds 17, 31, 73. Per run: 50,000 source training, 1,500 benign source calibration and 60,000 external test flows. Mean external AUROC 0.34356 and 0.18124, mean benign FPR 61.71% and 60.70%, and mean attack recall 22.32% and 11.99% respectively.
+- Checked all six confusion matrices and sample budgets, ran all 17 tests, and verified Git exclusions. Output: runs/uq-matched-transfer.json. Independent capture grouping and the primary strict unknown evaluation remain unresolved.
