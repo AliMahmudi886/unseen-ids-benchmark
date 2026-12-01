@@ -42,3 +42,7 @@ The protocol defines a falsifiable comparison under joint dataset and family shi
 
 ## References
 See [BibTeX](references.bib) and the [structured review](../docs/literature_review.md).
+
+### Temporal pilot sensitivity to exact duplicates
+
+Dropping 14,815 excess exact CSV rows before retaining the seed-17 sample yielded 56,402 January training flows and 61,231 February test flows. At the same operating point, AUROC was 0.95274, average precision was 0.79842 at 9.00% test prevalence, benign FPR was 0.14537%, and attack recall was 33.03%. The two samples contain different retained rows. Exact-row deduplication and temporal separation do not establish the independence of sessions or devices.

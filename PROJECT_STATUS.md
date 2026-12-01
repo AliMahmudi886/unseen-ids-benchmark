@@ -59,3 +59,9 @@
 - Found the user-downloaded UQ NF-UNSW-NB15-v3 archive A11964. ZIP CRC and embedded SHA-1 payload/tag manifests passed. Archived and extracted copies were inventoried under ignored paths, and all eight assets passed SHA-256 manifest verification. CSV shape and publisher row count passed (2,365,424 data rows, 55 columns).
 - Executed the exploratory temporal logistic regression in scripts/temporal_pilot.py on a 5% Bernoulli sample per chronological partition (seed 17). Training contained 56,593 sampled flows from January, and testing contained 61,838 from February. ROC-AUC 0.94968, AP 0.77610, benign FPR 0.12605%, attack recall 32.59528% at threshold 0.5. Local JSON: runs/uq-temporal-pilot.json.
 - This is a binary, single-release pilot without a capture-group or family holdout. Next: verify event grouping and duplicate provenance, and obtain the companion TON_IoT release for a separately identified cross-domain experiment.
+
+## 2026-12-01 — UQ companion data and duplicate sensitivity
+
+- Requested the official NF-ToN-IoT-v3 archive from UQ RDM. The page reached its redirect screen. A complete companion archive has not been verified on disk.
+- Audited all 2,365,424 NF-UNSW-NB15-v3 rows. Found 14,815 excess exact rows and zero reversed timestamps or disagreements between the binary label and the benign family indicator. The timestamp split excluded zero boundary-crossing flows. Local audit: runs/uq-nb15-integrity-audit.json.
+- Added reproducible exact-row deduplication to the temporal pilot and reran it (seed 17, 56,402 train, 61,231 test). ROC-AUC 0.95274, AP 0.79842, attack recall 33.031% and benign FPR 0.14537% at 0.5. Local JSON: runs/uq-temporal-pilot-deduplicated.json. Session independence and family/domain holdouts remain pending.

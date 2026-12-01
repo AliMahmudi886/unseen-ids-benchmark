@@ -3,6 +3,7 @@
 import argparse
 import csv
 from datetime import datetime, timezone
+from hashlib import blake2b
 import json
 from pathlib import Path
 from random import Random
@@ -20,11 +21,13 @@ KEEP = 0.05
 SEED = 17
 
 
-def run(path: Path) -> dict:
+def run(path: Path, *, deduplicate: bool = False) -> dict:
     random = Random(SEED)
     by_split = {"train": ([], []), "test": ([], [])}
     eligible = dict.fromkeys(by_split, 0)
     excluded = 0
+    duplicates = 0
+    seen: set[bytes] = set()
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream)
         header = next(reader)
@@ -41,8 +44,15 @@ def run(path: Path) -> dict:
             else:
                 excluded += 1
                 continue
+            selected = random.random() < KEEP
+            if deduplicate:
+                fingerprint = blake2b(repr(row).encode("utf-8"), digest_size=16).digest()
+                if fingerprint in seen:
+                    duplicates += 1
+                    continue
+                seen.add(fingerprint)
             eligible[split] += 1
-            if random.random() < KEEP:
+            if selected:
                 features, labels = by_split[split]
                 features.append([float(row[index]) for index in indices])
                 labels.append(int(row[label]))
@@ -64,6 +74,7 @@ def run(path: Path) -> dict:
         "sampling_probability": KEEP,
         "eligible": eligible,
         "excluded_boundary_flows": excluded,
+        "exact_duplicates_removed": duplicates,
         "n_train": len(train),
         "n_test": len(test),
         "attack_prevalence_test": (tp + fn) / len(test),
@@ -80,6 +91,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--deduplicate", action="store_true")
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(run(args.csv), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate), indent=2) + "\n", encoding="utf-8")
