@@ -115,3 +115,9 @@
 - Identified the completed UQ NF-ToN-IoT-v3 archive in Downloads (417,476,635 bytes). All ZIP members passed CRC; all entries covered by the publisher SHA-1 manifests matched. The ZIP SHA-256 is b3b6256e970a8986d87716edea4bfd436d68f04058bf5c26cf67e6d839c83698. Local provenance verification passed for all eight stored files. Publisher feature dictionaries matched byte-for-byte across the two v3 releases.
 - Ran the exploratory binary UNSW-to-TON_IoT transfer. The whole target CSV passed width, timestamp-order and label consistency checks (27,520,260 rows). At the source-frozen threshold, target FPR 65.98875%, recall 24.42968%, AUROC 0.32005 and AP 0.31365 on 68,578 sampled flows. Output: runs/uq-unsw-to-ton-transfer.json.
 - Verified all 17 tests, reconciled confusion counts, and checked Git exclusions for raw data and private results. Reverse transfer and capture-group/strict unknown evaluation remain pending.
+
+## Reverse-direction NetFlow v3 pilot
+
+- Counted all 27,520,260 TON_IoT flow starts across seven UTC dates. Trained on April 23–25, calibrated with benign April 26, tested locally on April 27–29 and externally on UNSW. Seed 17; source and target row multiplicity retained. Excluded 53 source flows crossing role boundaries.
+- Reverse transfer on 70,939 UNSW flows: AUROC 0.20119, AP 0.03176, benign FPR 66.14995%, and attack recall 15.03700% at the source threshold. Source calibration FPR was 0.96289%; same-release temporal AUROC was 0.88631. Outputs: runs/uq-ton-to-unsw-transfer.json and runs/ton-utc-day-counts.json.
+- Reconciled denominators, ran all 17 tests, and verified raw data and run files remain ignored. Next: verify event grouping and deduplication policy, rerun directional controls across seeds, then evaluate strict held-out-family and group-aware calibration.

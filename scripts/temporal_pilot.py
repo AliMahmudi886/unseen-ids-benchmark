@@ -22,10 +22,9 @@ KEEP = 0.05
 SEED = 17
 
 
-def read_transfer_sample(path: Path, seed: int) -> tuple[list, list, int]:
+def read_transfer_sample(path: Path, seed: int, expected_rows: int, keep: float) -> tuple[list, list, int]:
     rng = Random(seed)
     features, labels = [], []
-    expected_rows = 27_520_260
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream, strict=True)
         header = next(reader)
@@ -43,7 +42,7 @@ def read_transfer_sample(path: Path, seed: int) -> tuple[list, list, int]:
                 raise ValueError(f"target record {count} has inconsistent labels")
             if int(row[start]) > int(row[end]):
                 raise ValueError(f"target record {count} ends before it starts")
-            if rng.random() < 0.0025:
+            if rng.random() < keep:
                 features.append([float(row[index]) for index in indices])
                 labels.append(int(label))
     if count != expected_rows or set(labels) != {0, 1}:
@@ -51,9 +50,18 @@ def read_transfer_sample(path: Path, seed: int) -> tuple[list, list, int]:
     return features, labels, count
 
 
-def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None, seed: int = SEED, transfer_target: Path | None = None) -> dict:
+def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None, seed: int = SEED, transfer_target: Path | None = None, reverse: bool = False) -> dict:
     if (hold_out_family is not None or transfer_target is not None) and not source_calibration:
         raise ValueError("family holdout and transfer require an independent source calibration block")
+    if reverse and (transfer_target is None or deduplicate or hold_out_family is not None):
+        raise ValueError("reverse pilot requires a transfer target and preserves row multiplicity")
+    source_name = "UQ NF-ToN-IoT-v3" if reverse else "UQ NF-UNSW-NB15-v3"
+    target_name = "UQ NF-UNSW-NB15-v3" if reverse else "UQ NF-ToN-IoT-v3"
+    cutoff = int(datetime(2019, 4, 27, tzinfo=timezone.utc).timestamp() * 1000) if reverse else CUTOFF
+    calibration_start = int(datetime(2019, 4, 26, tzinfo=timezone.utc).timestamp() * 1000) if reverse else CALIBRATION_START
+    keep = 0.005 if reverse else KEEP
+    target_keep = 0.03 if reverse else 0.0025
+    target_rows = 2_365_424 if reverse else 27_520_260
     random = Random(seed)
     by_split = {"train": ([], []), "test": ([], [])}
     if source_calibration:
@@ -74,20 +82,20 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
             first, last = int(row[start]), int(row[end])
             if first > last:
                 raise ValueError("flow ends before it starts")
-            if last < CUTOFF:
+            if last < cutoff:
                 split = "train"
                 if source_calibration:
-                    if first >= CALIBRATION_START:
+                    if first >= calibration_start:
                         split = "calibration"
-                    elif last >= CALIBRATION_START:
+                    elif last >= calibration_start:
                         excluded += 1
                         continue
-            elif first >= CUTOFF:
+            elif first >= cutoff:
                 split = "test"
             else:
                 excluded += 1
                 continue
-            selected = random.random() < KEEP
+            selected = random.random() < keep
             if deduplicate:
                 fingerprint = blake2b(repr(row).encode("utf-8"), digest_size=16).digest()
                 if fingerprint in seen:
@@ -129,13 +137,14 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
         for item in reliability
     ) / len(test_labels)
     result = {
-        "scope": "exploratory UQ NF-UNSW-NB15-v3 binary temporal pilot",
+        "scope": "exploratory UQ NetFlow v3 binary temporal pilot",
+        "source": source_name,
         "model": "standardized log1p logistic regression",
         "sklearn_version": sklearn_version,
         "features": FEATURES,
-        "cutoff_milliseconds_utc": CUTOFF,
+        "cutoff_milliseconds_utc": cutoff,
         "seed": seed,
-        "sampling_probability": KEEP,
+        "sampling_probability": keep,
         "eligible": eligible,
         "excluded_boundary_flows": excluded,
         "exact_duplicates_removed": duplicates,
@@ -178,7 +187,7 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
             result["hold_out_family"] = hold_out_family
             result["held_out_source_rows"] = held_out_source_rows
         result["source_calibration"] = {
-            "start_milliseconds_utc": CALIBRATION_START,
+            "start_milliseconds_utc": calibration_start,
             "benign_count": len(benign),
             "nominal_benign_fpr_budget": 0.01,
             "threshold_strictly_greater": threshold,
@@ -189,13 +198,13 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
             "target_attacks_by_family": by_family,
         }
     if transfer_target is not None:
-        values, truth, rows = read_transfer_sample(transfer_target, seed)
+        values, truth, rows = read_transfer_sample(transfer_target, seed, target_rows, target_keep)
         target_scores = model.predict_proba(np.log1p(values))[:, 1]
         tn, fp, fn, tp = map(int, confusion_matrix(truth, target_scores > threshold, labels=[0, 1]).ravel())
         result["cross_dataset_pilot"] = {
-            "target": "UQ NF-ToN-IoT-v3",
+            "target": target_name,
             "validated_rows": rows,
-            "sample_probability": 0.0025,
+            "sample_probability": target_keep,
             "n_test": len(truth),
             "attack_prevalence": (tp + fn) / len(truth),
             "roc_auc": roc_auc_score(truth, target_scores),
@@ -216,6 +225,7 @@ if __name__ == "__main__":
     parser.add_argument("--hold-out-family")
     parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--transfer-target", type=Path)
+    parser.add_argument("--reverse", action="store_true", help="fit ToN-IoT and evaluate UNSW")
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family, seed=args.seed, transfer_target=args.transfer_target), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family, seed=args.seed, transfer_target=args.transfer_target, reverse=args.reverse), indent=2) + "\n", encoding="utf-8")

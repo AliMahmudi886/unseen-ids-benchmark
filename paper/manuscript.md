@@ -56,6 +56,10 @@ The uncalibrated attack probabilities in the source-threshold temporal pilot had
 
 The UQ NetFlow v3 releases supplied byte-identical feature dictionaries. The frozen January UNSW model and benign-only UNSW threshold were applied to a 0.25% Bernoulli sample of TON_IoT (seed 17, 68,578 flows). Before scoring, all 27,520,260 target data rows passed width, timestamp-order and binary/family-label consistency checks. Target AUROC was 0.32005 and AP was 0.31365 at attack prevalence 39.05%. At the frozen source threshold, target benign FPR was 65.99% and attack recall was 24.43%. The corresponding same-release February figures were AUROC 0.95284, FPR 1.85%, and recall 76.19%. No target-side score orientation or threshold was fitted. Target sampling preserved row multiplicity. We report one directional binary transfer without independent target capture groups or withheld-family rejection.
 
+### Exploratory TON_IoT-to-UNSW transfer
+
+We trained the same five-feature logistic regression on 82,510 sampled TON_IoT flows from 23–25 April 2019 UTC, calibrated on 10,697 benign flows from 26 April, and withheld 53 flows crossing the role boundaries before sampling. The realized benign calibration rate was 0.963%. On the 27–29 April within-release test (30,745 sampled flows), AUROC was 0.88631. The source-frozen threshold yielded 2.23% benign FPR and 12.41% attack recall. On the UNSW target sample (70,939 flows, seed 17), AUROC was 0.20119 and AP 0.03176 at 5.33% attack prevalence. The frozen threshold yielded 66.15% benign FPR and 15.04% attack recall. Both transfer directions showed AUROC below 0.5 and extensive false alerts. The two directions have different source time blocks, source sample sizes and deduplication policies. They are directional exploratory stress tests with row-level sampling and no confirmed independent capture groups.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 
