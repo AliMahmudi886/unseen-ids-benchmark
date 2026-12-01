@@ -48,3 +48,8 @@
 - Confirmed UQ's official NF-UNSW-NB15-v3 delivery page lists open access, a commercial-use restriction, and temporal metadata. The download remained on the redirect screen without a verified file. Legacy direct CSV URLs for the two v3 datasets returned 404. The UQ derivative remains a separate candidate track.
 - Added optional exact asset row-count validation to the streaming CSV checker to catch cleanly truncated files when a verified count is available. The 17 existing tests and an isolated matching/mismatching row count check passed.
 - No complete asset acquired or model run recorded.
+
+## 2026-12-01 — Alternate UNSWorks acquisition route
+
+- Resolved the public UNSWorks dataset records for TON_IoT (DOI 10.26190/5d7ac9bfe8487) and UNSW-NB15 (DOI 10.26190/5d7ac5b1e8485). The repository API reported one bundle per record but returned an empty public bundle listing for each. No downloadable dataset attachment was exposed by that route.
+- The official CICIoT2023 download form still displayed a server error. The intended raw-data directory has no complete release. The requested real-data pilot remains pending acquisition, asset validation, and group-provenance checks.
