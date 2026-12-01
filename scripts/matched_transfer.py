@@ -91,9 +91,9 @@ def arrays(rows):
     return np.log1p(x), np.asarray(y)
 
 
-def evaluate(model, rows, threshold):
+def evaluate(model, rows, threshold, indices):
     x, y = arrays(rows)
-    score = model.predict_proba(x)[:, 1]
+    score = model.predict_proba(x[:, indices])[:, 1]
     tn, fp, fn, tp = map(int, confusion_matrix(y, score > threshold, labels=[0, 1]).ravel())
     return {
         "n": len(y), "attack_prevalence": float(y.mean()),
@@ -108,6 +108,7 @@ def main():
     parser.add_argument("unsw", type=Path)
     parser.add_argument("ton", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--ablate-one", action="store_true", help="refit after removing each feature")
     args = parser.parse_args()
     unsw, ua = load(args.unsw, ("2015-01-23", "2015-02-01"), 0.06)
     print("UNSW audit", ua, flush=True)
@@ -124,16 +125,21 @@ def main():
             benign = choose(source[seed]["calibration"], BUDGETS["calibration"], seed)
             external = choose(target[seed]["external"], BUDGETS["external"], seed)
             x, y = arrays(training)
-            model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, random_state=seed))
-            model.fit(x, y)
-            benign_scores = model.predict_proba(arrays(benign)[0])[:, 1]
-            threshold = float(np.sort(benign_scores)[-(len(benign) // 100) - 1])
-            results.append({
-                "direction": direction, "seed": seed, "threshold": threshold,
-                "source_calibration_fpr": float((benign_scores > threshold).mean()),
-                "within": evaluate(model, source[seed]["test"], threshold),
-                "external": evaluate(model, external, threshold),
-            })
+            benign_x, _ = arrays(benign)
+            variants = [None, *FEATURES] if args.ablate_one else [None]
+            for omitted in variants:
+                indices = [i for i, feature in enumerate(FEATURES) if feature != omitted]
+                model = make_pipeline(StandardScaler(), LogisticRegression(max_iter=500, random_state=seed))
+                model.fit(x[:, indices], y)
+                benign_scores = model.predict_proba(benign_x[:, indices])[:, 1]
+                threshold = float(np.sort(benign_scores)[-(len(benign) // 100) - 1])
+                results.append({
+                    "direction": direction, "seed": seed, "threshold": threshold,
+                    "omitted_feature": omitted,
+                    "source_calibration_fpr": float((benign_scores > threshold).mean()),
+                    "within": evaluate(model, source[seed]["test"], threshold, indices),
+                    "external": evaluate(model, external, threshold, indices),
+                })
     args.output.write_text(json.dumps({
         "deduplication": "first occurrence per BLAKE2b-128 fingerprint of complete CSV line excluding line ending, within release before sampling",
         "sample_budgets": BUDGETS, "seeds": SEEDS,

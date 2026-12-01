@@ -128,3 +128,9 @@
 - Deduplicated both complete releases before sampling using the same full CSV-line key. Removed 14,815 excess rows in UNSW and 1,816,137 in TON_IoT. No release timestamp overlap. Excluded 2 and 53 flows crossing source role boundaries, respectively.
 - Completed six matched-budget transfer runs, directions UNSW-to-TON and TON-to-UNSW with seeds 17, 31, 73. Per run: 50,000 source training, 1,500 benign source calibration and 60,000 external test flows. Mean external AUROC 0.34356 and 0.18124, mean benign FPR 61.71% and 60.70%, and mean attack recall 22.32% and 11.99% respectively.
 - Checked all six confusion matrices and sample budgets, ran all 17 tests, and verified Git exclusions. Output: runs/uq-matched-transfer.json. Independent capture grouping and the primary strict unknown evaluation remain unresolved.
+
+## Single-feature removal under matched transfer
+
+- Ran 30 leave-one-feature-out refits plus the six full-feature controls, using identical sampled rows and source-only threshold recalibration. Baseline metrics reproduced within 1e-12 and confusion counts matched exactly.
+- All target AUROC values remained below 0.5. Removing duration helped TON-to-UNSW ranking but hurt UNSW-to-TON ranking. Removing OUT_BYTES had the highest observed UNSW-to-TON mean ablation AUROC (0.37340). This is exploratory sensitivity, without target-based feature selection.
+- Output: runs/uq-matched-transfer-ablation.json. All 17 tests passed. Capture independence and strict unknown-family comparisons are unresolved.
