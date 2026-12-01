@@ -109,3 +109,9 @@
 
 - Opened official UQ RDM record 343e2e8c-6e6e-4a0c-813d-a46acea1b7f4 again. The browser displayed Loading dataset details throughout the retry and did not expose DOWNLOAD FILE. No new transfer could be confirmed.
 - Downloads still contains the validated UNSW archive and its identical duplicate; no completed TON_IoT archive was detected. No new cross-dataset metrics.
+
+## 2026-12-01 — TON_IoT acquisition verified
+
+- Identified the completed UQ NF-ToN-IoT-v3 archive in Downloads (417,476,635 bytes). All ZIP members passed CRC; all entries covered by the publisher SHA-1 manifests matched. The ZIP SHA-256 is b3b6256e970a8986d87716edea4bfd436d68f04058bf5c26cf67e6d839c83698. Local provenance verification passed for all eight stored files. Publisher feature dictionaries matched byte-for-byte across the two v3 releases.
+- Ran the exploratory binary UNSW-to-TON_IoT transfer. The whole target CSV passed width, timestamp-order and label consistency checks (27,520,260 rows). At the source-frozen threshold, target FPR 65.98875%, recall 24.42968%, AUROC 0.32005 and AP 0.31365 on 68,578 sampled flows. Output: runs/uq-unsw-to-ton-transfer.json.
+- Verified all 17 tests, reconciled confusion counts, and checked Git exclusions for raw data and private results. Reverse transfer and capture-group/strict unknown evaluation remain pending.

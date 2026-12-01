@@ -52,6 +52,10 @@ Across seeds 17, 31, and 73 (27 family–seed runs), mean macro held-out-family 
 
 The uncalibrated attack probabilities in the source-threshold temporal pilot had February Brier score 0.04358 and binary probability ECE 0.04460 with 15 equal-width bins on 61,231 sampled flows. Selecting an alert threshold does not alter the probabilities.
 
+### Exploratory UNSW-to-TON_IoT transfer
+
+The UQ NetFlow v3 releases supplied byte-identical feature dictionaries. The frozen January UNSW model and benign-only UNSW threshold were applied to a 0.25% Bernoulli sample of TON_IoT (seed 17, 68,578 flows). Before scoring, all 27,520,260 target data rows passed width, timestamp-order and binary/family-label consistency checks. Target AUROC was 0.32005 and AP was 0.31365 at attack prevalence 39.05%. At the frozen source threshold, target benign FPR was 65.99% and attack recall was 24.43%. The corresponding same-release February figures were AUROC 0.95284, FPR 1.85%, and recall 76.19%. No target-side score orientation or threshold was fitted. Target sampling preserved row multiplicity. We report one directional binary transfer without independent target capture groups or withheld-family rejection.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 

@@ -22,9 +22,38 @@ KEEP = 0.05
 SEED = 17
 
 
-def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None, seed: int = SEED) -> dict:
-    if hold_out_family is not None and not source_calibration:
-        raise ValueError("family holdout requires an independent source calibration block")
+def read_transfer_sample(path: Path, seed: int) -> tuple[list, list, int]:
+    rng = Random(seed)
+    features, labels = [], []
+    expected_rows = 27_520_260
+    with path.open(newline="", encoding="utf-8-sig") as stream:
+        reader = csv.reader(stream, strict=True)
+        header = next(reader)
+        if len(header) != 55 or len(set(header)) != len(header):
+            raise ValueError("unexpected target schema")
+        indices = [header.index(feature) for feature in FEATURES]
+        label_index, family_index = map(header.index, ("Label", "Attack"))
+        start, end = map(header.index, ("FLOW_START_MILLISECONDS", "FLOW_END_MILLISECONDS"))
+        count = 0
+        for count, row in enumerate(reader, 1):
+            if len(row) != len(header):
+                raise ValueError(f"target record {count} has an unexpected width")
+            label = row[label_index]
+            if label not in ("0", "1") or (label == "0") != (row[family_index].casefold() == "benign"):
+                raise ValueError(f"target record {count} has inconsistent labels")
+            if int(row[start]) > int(row[end]):
+                raise ValueError(f"target record {count} ends before it starts")
+            if rng.random() < 0.0025:
+                features.append([float(row[index]) for index in indices])
+                labels.append(int(label))
+    if count != expected_rows or set(labels) != {0, 1}:
+        raise ValueError(f"unexpected target row count or label support: {count}")
+    return features, labels, count
+
+
+def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False, hold_out_family: str | None = None, seed: int = SEED, transfer_target: Path | None = None) -> dict:
+    if (hold_out_family is not None or transfer_target is not None) and not source_calibration:
+        raise ValueError("family holdout and transfer require an independent source calibration block")
     random = Random(seed)
     by_split = {"train": ([], []), "test": ([], [])}
     if source_calibration:
@@ -159,6 +188,22 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
             "target_attack_recall": tp / (tp + fn),
             "target_attacks_by_family": by_family,
         }
+    if transfer_target is not None:
+        values, truth, rows = read_transfer_sample(transfer_target, seed)
+        target_scores = model.predict_proba(np.log1p(values))[:, 1]
+        tn, fp, fn, tp = map(int, confusion_matrix(truth, target_scores > threshold, labels=[0, 1]).ravel())
+        result["cross_dataset_pilot"] = {
+            "target": "UQ NF-ToN-IoT-v3",
+            "validated_rows": rows,
+            "sample_probability": 0.0025,
+            "n_test": len(truth),
+            "attack_prevalence": (tp + fn) / len(truth),
+            "roc_auc": roc_auc_score(truth, target_scores),
+            "average_precision": average_precision_score(truth, target_scores),
+            "benign_fpr": fp / (tn + fp),
+            "attack_recall": tp / (tp + fn),
+            "confusion": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
+        }
     return result
 
 
@@ -170,6 +215,7 @@ if __name__ == "__main__":
     parser.add_argument("--source-calibration", action="store_true")
     parser.add_argument("--hold-out-family")
     parser.add_argument("--seed", type=int, default=SEED)
+    parser.add_argument("--transfer-target", type=Path)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family, seed=args.seed), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration, hold_out_family=args.hold_out_family, seed=args.seed, transfer_target=args.transfer_target), indent=2) + "\n", encoding="utf-8")
