@@ -70,6 +70,12 @@ The publisher describes retaining original timestamps and merging multiple captu
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). These are retrospective sensitivity checks across the tested feature subsets. No ablation was selected for deployment from target metrics.
 
+### Exploratory strict unknown-family transfer
+
+We withheld DoS or Backdoor by shared publisher label and trained a logistic model on benign flows and the remaining source attacks pooled. The target panel retained benign traffic and the two shared labels; other target labels were excluded from this analysis. The known-attack alert gate used a nominal 0.5% benign source budget. Maximum-softmax uncertainty supplied an explicit UNKNOWN decision and used the residual budget up to 1% total benign source alerts. Thresholds used only the separate benign source time block.
+
+Across three seeds, strict UNKNOWN recall in UNSW-to-TON was 1.01% for DoS and 95.45% for Backdoor, with corresponding total target benign FPRs of 61.87% and 61.69%. The UNKNOWN-only benign FPR for the latter was 58.55%. In TON-to-UNSW, strict recall was 6.55% for DoS and 11.64% for Backdoor, with total benign FPRs of 60.58% and 53.59%. All 12 source calibration runs respected the nominal total benign FPR budget. These publisher-name mappings remain provisional, and temporal blocks do not establish independent capture or event groups. The original ground-truth/event files were not acquired, so this pilot does not test the primary group-aware hypothesis.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 

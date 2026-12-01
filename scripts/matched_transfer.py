@@ -23,7 +23,7 @@ def utc(day: str) -> int:
     return int(datetime.fromisoformat(day).replace(tzinfo=timezone.utc).timestamp() * 1000)
 
 
-def load(path: Path, dates: tuple[str, str], probability: float):
+def load(path: Path, dates: tuple[str, str], probability: float, *, family_labels=False):
     calibration, test = map(utc, dates)
     roles = ("train", "calibration", "test")
     samples = {seed: {role: [] for role in (*roles, "external")} for seed in SEEDS}
@@ -65,7 +65,7 @@ def load(path: Path, dates: tuple[str, str], probability: float):
                     continue
                 fields = payload.split(b",")
                 label = int(fields[-2])
-                row = ([float(fields[i]) for i in indices], label)
+                row = ([float(fields[i]) for i in indices], fields[-1].decode().casefold() if family_labels else label)
                 samples[seed]["external"].append(row)
                 if role and (role != "calibration" or label == 0):
                     samples[seed][role].append(row)

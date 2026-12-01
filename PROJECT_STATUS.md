@@ -134,3 +134,10 @@
 - Ran 30 leave-one-feature-out refits plus the six full-feature controls, using identical sampled rows and source-only threshold recalibration. Baseline metrics reproduced within 1e-12 and confusion counts matched exactly.
 - All target AUROC values remained below 0.5. Removing duration helped TON-to-UNSW ranking but hurt UNSW-to-TON ranking. Removing OUT_BYTES had the highest observed UNSW-to-TON mean ablation AUROC (0.37340). This is exploratory sensitivity, without target-based feature selection.
 - Output: runs/uq-matched-transfer-ablation.json. All 17 tests passed. Capture independence and strict unknown-family comparisons are unresolved.
+
+## Event-file provenance check for the open-set pilot
+
+- The UQ archives have no original event tables or row-level capture identifiers. The upstream publishers list UNSW-NB15_GT.csv, UNSW-NB15_LIST_EVENTS.csv and TON_IoT's SecurityEvents_GroundTruth_datasets. No matching local files were found. The official UNSW SharePoint browser page and TON_IoT request timed out in this pass.
+- A capture/event join and independent benign group assignment therefore remain unverified. Event tables describe attack events; benign group provenance must also be established before worst-group calibration. Existing temporal roles are used for the exploratory strict-UNKNOWN experiment.
+- Completed 12 strict UNKNOWN temporal folds (two directions, DoS and Backdoor, seeds 17/31/73). The initially considered known-family-only model lacked sampled Backdoor source support, so remaining source attack classes were pooled as known attacks. The target panel includes benign and the two shared labels. All 12 met the source total-alert budget and reconciled strict versus any-alert counts. Output: runs/uq-strict-unknown-transfer.json.
+- Strict recall means: UNSW-to-TON DoS 1.01%, Backdoor 95.45%; TON-to-UNSW DoS 6.55%, Backdoor 11.64%. Target total benign FPR remained 53.59%–61.87% across the four direction/family means. All 17 tests passed. Group-confirmatory evaluation remains open.
