@@ -26,7 +26,7 @@ Fit all transformations, scores and calibrators on independent source partitions
 CICIoT2023, TON_IoT and UNSW-NB15 are candidate releases. Release versions, group support and cross-domain feature compatibility remain to be verified. The primary hypothesis, margins and evaluation plans appear in the [protocol](../docs/protocol.md).
 
 ## Results
-Pending acquisition and execution. No detector metrics are currently available.
+An exploratory binary temporal baseline used the UQ NF-UNSW-NB15-v3 derivative (A11964). A seed-17 5% Bernoulli sample yielded 56,593 January training flows and 61,838 February test flows. Logistic regression using five log-transformed, training-standardized flow statistics achieved ROC-AUC 0.94968 and average precision 0.77610 at a test attack prevalence of 8.91%. At a fixed 0.5 threshold, benign false alert rate was 0.12605% and attack recall was 32.59528% (3,714 missed attacks). The pilot evaluates one temporal contrast. The primary joint family/domain experiment remains pending.
 
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.

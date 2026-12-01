@@ -53,3 +53,9 @@
 
 - Resolved the public UNSWorks dataset records for TON_IoT (DOI 10.26190/5d7ac9bfe8487) and UNSW-NB15 (DOI 10.26190/5d7ac5b1e8485). The repository API reported one bundle per record but returned an empty public bundle listing for each. No downloadable dataset attachment was exposed by that route.
 - The official CICIoT2023 download form still displayed a server error. The intended raw-data directory has no complete release. The requested real-data pilot remains pending acquisition, asset validation, and group-provenance checks.
+
+## 2026-12-01 — UQ archive validated and temporal pilot completed
+
+- Found the user-downloaded UQ NF-UNSW-NB15-v3 archive A11964. ZIP CRC and embedded SHA-1 payload/tag manifests passed. Archived and extracted copies were inventoried under ignored paths, and all eight assets passed SHA-256 manifest verification. CSV shape and publisher row count passed (2,365,424 data rows, 55 columns).
+- Executed the exploratory temporal logistic regression in scripts/temporal_pilot.py on a 5% Bernoulli sample per chronological partition (seed 17). Training contained 56,593 sampled flows from January, and testing contained 61,838 from February. ROC-AUC 0.94968, AP 0.77610, benign FPR 0.12605%, attack recall 32.59528% at threshold 0.5. Local JSON: runs/uq-temporal-pilot.json.
+- This is a binary, single-release pilot without a capture-group or family holdout. Next: verify event grouping and duplicate provenance, and obtain the companion TON_IoT release for a separately identified cross-domain experiment.
