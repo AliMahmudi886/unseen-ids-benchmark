@@ -17,13 +17,16 @@ from sklearn.preprocessing import StandardScaler
 
 FEATURES = ("IN_BYTES", "OUT_BYTES", "IN_PKTS", "OUT_PKTS", "FLOW_DURATION_MILLISECONDS")
 CUTOFF = int(datetime(2015, 2, 1, tzinfo=timezone.utc).timestamp() * 1000)
+CALIBRATION_START = int(datetime(2015, 1, 23, tzinfo=timezone.utc).timestamp() * 1000)
 KEEP = 0.05
 SEED = 17
 
 
-def run(path: Path, *, deduplicate: bool = False) -> dict:
+def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = False) -> dict:
     random = Random(SEED)
     by_split = {"train": ([], []), "test": ([], [])}
+    if source_calibration:
+        by_split["calibration"] = ([], [])
     eligible = dict.fromkeys(by_split, 0)
     excluded = 0
     duplicates = 0
@@ -39,6 +42,12 @@ def run(path: Path, *, deduplicate: bool = False) -> dict:
                 raise ValueError("flow ends before it starts")
             if last < CUTOFF:
                 split = "train"
+                if source_calibration:
+                    if first >= CALIBRATION_START:
+                        split = "calibration"
+                    elif last >= CALIBRATION_START:
+                        excluded += 1
+                        continue
             elif first >= CUTOFF:
                 split = "test"
             else:
@@ -64,7 +73,7 @@ def run(path: Path, *, deduplicate: bool = False) -> dict:
     model.fit(np.log1p(train), train_labels)
     scores = model.predict_proba(np.log1p(test))[:, 1]
     tn, fp, fn, tp = map(int, confusion_matrix(test_labels, scores >= 0.5, labels=[0, 1]).ravel())
-    return {
+    result = {
         "scope": "exploratory UQ NF-UNSW-NB15-v3 binary temporal pilot",
         "model": "standardized log1p logistic regression",
         "sklearn_version": sklearn_version,
@@ -86,12 +95,34 @@ def run(path: Path, *, deduplicate: bool = False) -> dict:
         "attack_recall": tp / (tp + fn),
     }
 
+    if source_calibration:
+        features, labels = by_split["calibration"]
+        benign = [row for row, label in zip(features, labels, strict=True) if label == 0]
+        if len(benign) < 100:
+            raise ValueError("calibration requires at least 100 benign flows")
+        calibration_scores = model.predict_proba(np.log1p(benign))[:, 1]
+        allowed = len(benign) // 100
+        threshold = float(np.sort(calibration_scores)[-allowed - 1])
+        tn, fp, fn, tp = map(int, confusion_matrix(test_labels, scores > threshold, labels=[0, 1]).ravel())
+        result["source_calibration"] = {
+            "start_milliseconds_utc": CALIBRATION_START,
+            "benign_count": len(benign),
+            "nominal_benign_fpr_budget": 0.01,
+            "threshold_strictly_greater": threshold,
+            "source_calibration_fpr": float(np.mean(calibration_scores > threshold)),
+            "target_confusion": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
+            "target_benign_fpr": fp / (tn + fp),
+            "target_attack_recall": tp / (tp + fn),
+        }
+    return result
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("csv", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--deduplicate", action="store_true")
+    parser.add_argument("--source-calibration", action="store_true")
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate), indent=2) + "\n", encoding="utf-8")
+    args.output.write_text(json.dumps(run(args.csv, deduplicate=args.deduplicate, source_calibration=args.source_calibration), indent=2) + "\n", encoding="utf-8")

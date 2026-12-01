@@ -46,3 +46,7 @@ See [BibTeX](references.bib) and the [structured review](../docs/literature_revi
 ### Temporal pilot sensitivity to exact duplicates
 
 Dropping 14,815 excess exact CSV rows before retaining the seed-17 sample yielded 56,402 January training flows and 61,231 February test flows. At the same operating point, AUROC was 0.95274, average precision was 0.79842 at 9.00% test prevalence, benign FPR was 0.14537%, and attack recall was 33.03%. The two samples contain different retained rows. Exact-row deduplication and temporal separation do not establish the independence of sessions or devices.
+
+### Temporal transfer of a source-calibrated threshold
+
+Using the deduplicated pilot, we fitted on Jan 22 and selected a strict alert threshold of 0.1428577 using 1,981 benign Jan 23 flows and a nominal 1% calibration budget. The realized source rate was 0.959%. On the same frozen model and February test records, the calibrated threshold yielded 76.19% attack recall and 1.852% benign FPR, compared with 33.90% recall and 0.145% benign FPR at 0.5. The source budget did not hold in this observed February sample.

@@ -69,3 +69,9 @@
 ## 2026-12-01 — Monitored UQ companion transfer
 
 - Retried the official NF-ToN-IoT-v3 Download control. The UQ tab reached the redirect state. A new browser partial appeared in Windows Downloads at 69,171 bytes. Its size and modification time did not change across observations 25 seconds apart. No complete ZIP was found. The partial was not imported or used for validation or evaluation.
+
+## Source-only temporal threshold pilot
+
+- TON_IoT partial remained at 69,171 bytes at recheck. No complete archive observed.
+- Refit the deduplicated binary pilot on Jan 22, selected an alert threshold using 1,981 benign Jan 23 flows at a nominal 1% FPR, and scored 61,231 February flows. Two flows crossing the training/calibration boundary were excluded.
+- At the same frozen model, threshold 0.5 gave 0.14537% February benign FPR and 33.902% attack recall. The source-calibrated threshold 0.1428577012 gave 0.95911% source benign FPR, 1.85208% February benign FPR and 76.18875% February attack recall. Output: runs/uq-temporal-pilot-source-calibration.json. Single temporal contrast, not the primary family/domain protocol.
