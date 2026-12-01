@@ -75,3 +75,9 @@
 - TON_IoT partial remained at 69,171 bytes at recheck. No complete archive observed.
 - Refit the deduplicated binary pilot on Jan 22, selected an alert threshold using 1,981 benign Jan 23 flows at a nominal 1% FPR, and scored 61,231 February flows. Two flows crossing the training/calibration boundary were excluded.
 - At the same frozen model, threshold 0.5 gave 0.14537% February benign FPR and 33.902% attack recall. The source-calibrated threshold 0.1428577012 gave 0.95911% source benign FPR, 1.85208% February benign FPR and 76.18875% February attack recall. Output: runs/uq-temporal-pilot-source-calibration.json. Single temporal contrast, not the primary family/domain protocol.
+
+## Per-family errors and companion transfer recheck
+
+- Extended the temporal pilot to emit aggregate detections by publisher attack family. Family totals reconcile with the prior frozen run: 5,510 attacks, 1,868 fixed-threshold detections and 4,198 source-calibrated detections.
+- Exploits remained the largest source of calibrated misses (819 of 1,312). Analysis had 18 of 67 detected, and Worms had only six test records. Family numbers describe binary alerts, not family classification or unknown-family rejection.
+- The companion UQ download partial reached 192,887,484 bytes but had not changed since 10:27 local time at the 12:11 recheck. No verified complete archive.

@@ -30,11 +30,13 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
     eligible = dict.fromkeys(by_split, 0)
     excluded = 0
     duplicates = 0
+    test_families: list[str] = []
     seen: set[bytes] = set()
     with path.open(newline="", encoding="utf-8-sig") as stream:
         reader = csv.reader(stream)
         header = next(reader)
         start, end, label = map(header.index, ("FLOW_START_MILLISECONDS", "FLOW_END_MILLISECONDS", "Label"))
+        family_index = header.index("Attack") if source_calibration else None
         indices = [header.index(feature) for feature in FEATURES]
         for row in reader:
             first, last = int(row[start]), int(row[end])
@@ -65,6 +67,8 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
                 features, labels = by_split[split]
                 features.append([float(row[index]) for index in indices])
                 labels.append(int(row[label]))
+                if split == "test" and family_index is not None:
+                    test_families.append(row[family_index])
     train, train_labels = by_split["train"]
     test, test_labels = by_split["test"]
     if set(train_labels) != {0, 1} or set(test_labels) != {0, 1}:
@@ -104,6 +108,16 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
         allowed = len(benign) // 100
         threshold = float(np.sort(calibration_scores)[-allowed - 1])
         tn, fp, fn, tp = map(int, confusion_matrix(test_labels, scores > threshold, labels=[0, 1]).ravel())
+        families = np.asarray(test_families)
+        attacks = np.asarray(test_labels) == 1
+        by_family = {}
+        for family in sorted(set(families[attacks])):
+            mask = attacks & (families == family)
+            by_family[family] = {
+                "total": int(mask.sum()),
+                "detected_fixed": int((scores[mask] >= 0.5).sum()),
+                "detected_source_calibrated": int((scores[mask] > threshold).sum()),
+            }
         result["source_calibration"] = {
             "start_milliseconds_utc": CALIBRATION_START,
             "benign_count": len(benign),
@@ -113,6 +127,7 @@ def run(path: Path, *, deduplicate: bool = False, source_calibration: bool = Fal
             "target_confusion": {"tn": tn, "fp": fp, "fn": fn, "tp": tp},
             "target_benign_fpr": fp / (tn + fp),
             "target_attack_recall": tp / (tp + fn),
+            "target_attacks_by_family": by_family,
         }
     return result
 

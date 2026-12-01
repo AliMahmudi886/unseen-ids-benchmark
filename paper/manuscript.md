@@ -50,3 +50,5 @@ Dropping 14,815 excess exact CSV rows before retaining the seed-17 sample yielde
 ### Temporal transfer of a source-calibrated threshold
 
 Using the deduplicated pilot, we fitted on Jan 22 and selected a strict alert threshold of 0.1428577 using 1,981 benign Jan 23 flows and a nominal 1% calibration budget. The realized source rate was 0.959%. On the same frozen model and February test records, the calibrated threshold yielded 76.19% attack recall and 1.852% benign FPR, compared with 33.90% recall and 0.145% benign FPR at 0.5. The source budget did not hold in this observed February sample.
+
+In the same temporal pilot, the source-calibrated threshold detected 1,032 of 1,851 Exploits and 18 of 67 Analysis records. Exploits accounted for 819 of 1,312 residual misses. The Worms estimate (5 of 6 detected) has a small denominator. These are binary alert counts stratified by the publisher family labels.
