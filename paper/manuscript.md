@@ -28,6 +28,24 @@ CICIoT2023, TON_IoT and UNSW-NB15 are candidate releases. Release versions, grou
 ## Results
 An exploratory binary temporal baseline used the UQ NF-UNSW-NB15-v3 derivative (A11964). A seed-17 5% Bernoulli sample yielded 56,593 January training flows and 61,838 February test flows. Logistic regression using five log-transformed, training-standardized flow statistics achieved ROC-AUC 0.94968 and average precision 0.77610 at a test attack prevalence of 8.91%. At a fixed 0.5 threshold, benign false alert rate was 0.12605% and attack recall was 32.59528% (3,714 missed attacks). The pilot evaluates one temporal contrast. The primary joint family/domain experiment remains pending.
 
+### Temporal pilot sensitivity to exact duplicates
+
+Dropping 14,815 excess exact CSV rows before retaining the seed-17 sample yielded 56,402 January training flows and 61,231 February test flows. At the same operating point, AUROC was 0.95274, average precision was 0.79842 at 9.00% test prevalence, benign FPR was 0.14537%, and attack recall was 33.03%. The two samples contain different retained rows. Exact-row deduplication and temporal separation do not establish the independence of sessions or devices.
+
+### Temporal transfer of a source-calibrated threshold
+
+Using the deduplicated pilot, we fitted on Jan 22 and selected a strict alert threshold of 0.1428577 using 1,981 benign Jan 23 flows and a nominal 1% calibration budget. The realized source rate was 0.959%. On the same frozen model and February test records, the calibrated threshold yielded 76.19% attack recall and 1.852% benign FPR, compared with 33.90% recall and 0.145% benign FPR at 0.5. The source budget did not hold in this observed February sample.
+
+In the same temporal pilot, the source-calibrated threshold detected 1,032 of 1,851 Exploits and 18 of 67 Analysis records. Exploits accounted for 819 of 1,312 residual misses. The Worms estimate (5 of 6 detected) has a small denominator. These are binary alert counts stratified by the publisher family labels.
+
+### Exploratory temporal family holdout
+
+We selected Exploits after examining the previous pilot's error breakdown. Excluding that family from all source roles removed 5,622 eligible deduplicated records before sampling. The holdout model alerted on 203 of 1,851 February Exploits at threshold 0.5 and on 1,033 at the threshold fitted to January benign traffic. February benign FPR at the calibrated threshold was 1.829%. This post hoc, single-release analysis measures binary alerts on a held-out family. It supplies no unknown-class rejection or cross-dataset evidence.
+
+### All nine temporal family holdouts
+
+The full exploratory suite withheld each publisher attack family in turn using the same deduplicated February evaluation sample and seed 17. Macro recall of the excluded family was 31.52% at the fixed 0.5 threshold and 75.43% with individual thresholds calibrated under the nominal 1% January benign FPR budget. February benign FPR with source calibration ranged from 1.83% to 1.90%, exceeding the source budget in every fold. Calibrated recall ranged from 17/67 (25.37%) for Analysis to 86/86 for Shellcode. Worms contributed only six test records and therefore has the same macro weight despite substantially lower support. These runs share the same source and target time windows and are not independent replications.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 
@@ -42,17 +60,3 @@ The protocol defines a falsifiable comparison under joint dataset and family shi
 
 ## References
 See [BibTeX](references.bib) and the [structured review](../docs/literature_review.md).
-
-### Temporal pilot sensitivity to exact duplicates
-
-Dropping 14,815 excess exact CSV rows before retaining the seed-17 sample yielded 56,402 January training flows and 61,231 February test flows. At the same operating point, AUROC was 0.95274, average precision was 0.79842 at 9.00% test prevalence, benign FPR was 0.14537%, and attack recall was 33.03%. The two samples contain different retained rows. Exact-row deduplication and temporal separation do not establish the independence of sessions or devices.
-
-### Temporal transfer of a source-calibrated threshold
-
-Using the deduplicated pilot, we fitted on Jan 22 and selected a strict alert threshold of 0.1428577 using 1,981 benign Jan 23 flows and a nominal 1% calibration budget. The realized source rate was 0.959%. On the same frozen model and February test records, the calibrated threshold yielded 76.19% attack recall and 1.852% benign FPR, compared with 33.90% recall and 0.145% benign FPR at 0.5. The source budget did not hold in this observed February sample.
-
-In the same temporal pilot, the source-calibrated threshold detected 1,032 of 1,851 Exploits and 18 of 67 Analysis records. Exploits accounted for 819 of 1,312 residual misses. The Worms estimate (5 of 6 detected) has a small denominator. These are binary alert counts stratified by the publisher family labels.
-
-### Exploratory temporal family holdout
-
-We selected Exploits after examining the previous pilot's error breakdown. Excluding that family from all source roles removed 5,622 eligible deduplicated records before sampling. The holdout model alerted on 203 of 1,851 February Exploits at threshold 0.5 and on 1,033 at the threshold fitted to January benign traffic. February benign FPR at the calibrated threshold was 1.829%. This post hoc, single-release analysis measures binary alerts on a held-out family. It supplies no unknown-class rejection or cross-dataset evidence.

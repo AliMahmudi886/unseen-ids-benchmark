@@ -87,3 +87,9 @@
 - Selected Exploits after observing its large contribution to residual errors in the prior pilot. Removed 5,622 deduplicated Exploits records from January source eligibility before model fitting or calibration (300 sampled training rows). Kept the same 61,231 February test rows.
 - The holdout model alerted on 203 of 1,851 Exploits at 0.5 and 1,033 at the source-calibrated threshold 0.08334. February benign FPR at the calibrated threshold was 1.82875%. This measures binary alerting on a withheld family within one dataset, with one seed. Output: runs/uq-temporal-pilot-holdout-exploits.json.
 - The TON_IoT partial remained at 192,887,484 bytes. No completed companion release was located.
+
+## Complete exploratory nine-family sweep
+
+- Ran the remaining eight publisher-family holdouts and aggregated all nine verified runs. Every fold had 61,231 February rows and seed 17. Source benign FPR met the nominal 1% budget in all folds; February benign FPR with those thresholds was 1.83–1.90%.
+- Macro held-out-family binary recall was 31.52% at 0.5 and 75.43% with source-calibrated thresholds. Results are descriptive because of the single release, shared temporal blocks and rare-family support. Summary: runs/uq-temporal-family-holdouts-summary.json.
+- The latest completed Downloads archive is still the identical UNSW duplicate. No complete TON_IoT release observed.
