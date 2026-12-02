@@ -76,6 +76,10 @@ We withheld DoS or Backdoor by shared publisher label and trained a logistic mod
 
 Across three seeds, strict UNKNOWN recall in UNSW-to-TON was 1.01% for DoS and 95.45% for Backdoor, with corresponding total target benign FPRs of 61.87% and 61.69%. The UNKNOWN-only benign FPR for the latter was 58.55%. In TON-to-UNSW, strict recall was 6.55% for DoS and 11.64% for Backdoor, with total benign FPRs of 60.58% and 53.59%. All 12 source calibration runs respected the nominal total benign FPR budget. These publisher-name mappings remain provisional, and temporal blocks do not establish independent capture or event groups. The original ground-truth/event files were not acquired, so this pilot does not test the primary group-aware hypothesis.
 
+### Benign-distance novelty comparator
+
+We replaced maximum-softmax uncertainty with squared Mahalanobis distance in log-transformed feature space, using Ledoit–Wolf covariance shrinkage fitted only to benign source training flows. The known-attack gate, samples and source budget were shared with the 12 strict-UNKNOWN runs. Under TON-to-UNSW transfer, distance increased strict recall from 6.55% to 62.12% for DoS and from 11.64% to 67.17% for Backdoor, while UNKNOWN-only benign FPR reached 73.94% and 73.65%. In UNSW-to-TON, the distance score increased strict DoS recall to 34.29% and reduced Backdoor recall to 0.15%. This is an exploratory score comparison under two benchmark shifts, without independent event-group validation.
+
 ## Discussion
 Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
 

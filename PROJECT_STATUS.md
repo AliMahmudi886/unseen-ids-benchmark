@@ -141,3 +141,9 @@
 - A capture/event join and independent benign group assignment therefore remain unverified. Event tables describe attack events; benign group provenance must also be established before worst-group calibration. Existing temporal roles are used for the exploratory strict-UNKNOWN experiment.
 - Completed 12 strict UNKNOWN temporal folds (two directions, DoS and Backdoor, seeds 17/31/73). The initially considered known-family-only model lacked sampled Backdoor source support, so remaining source attack classes were pooled as known attacks. The target panel includes benign and the two shared labels. All 12 met the source total-alert budget and reconciled strict versus any-alert counts. Output: runs/uq-strict-unknown-transfer.json.
 - Strict recall means: UNSW-to-TON DoS 1.01%, Backdoor 95.45%; TON-to-UNSW DoS 6.55%, Backdoor 11.64%. Target total benign FPR remained 53.59%–61.87% across the four direction/family means. All 17 tests passed. Group-confirmatory evaluation remains open.
+
+## 2026-12-02 — Paired benign-distance novelty comparison
+
+- Ran 12 matched strict-UNKNOWN folds with squared Mahalanobis novelty distance and source-benign Ledoit-Wolf fitting. Verified sample counts, known attack gate thresholds, and per-fold source total alert FPR at or below 1% against the MSP run. Output: runs/uq-strict-unknown-transfer-benign-distance.json.
+- In TON-to-UNSW, strict recall increased on both held-out labels but UNKNOWN-only benign FPR exceeded 73% for both. In UNSW-to-TON, DoS recall rose to 34.29% while Backdoor recall fell to 0.15%. No comparator selected using target metrics.
+- All 17 tests passed. Original event files and independent capture groups are still unverified.

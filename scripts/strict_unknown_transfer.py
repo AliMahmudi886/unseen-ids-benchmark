@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import numpy as np
+from sklearn.covariance import LedoitWolf
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import average_precision_score, roc_auc_score
 from sklearn.pipeline import make_pipeline
@@ -15,7 +16,7 @@ from matched_transfer import BUDGETS, SEEDS, arrays, choose, load
 FAMILIES = ("dos", "backdoor")
 
 
-def run_fold(source, target, family, seed):
+def run_fold(source, target, family, seed, score="msp"):
     known = next(label for label in FAMILIES if label != family)
     training = [
         (features, "benign" if label == "benign" else "known_attack")
@@ -32,7 +33,11 @@ def run_fold(source, target, family, seed):
     gate_budget = len(cal_prob) // 200
     gate_threshold = np.sort(cal_prob[:, attack_column])[-gate_budget - 1]
     gate_cal = cal_prob[:, attack_column] > gate_threshold
-    novelty_cal = 1 - cal_prob.max(axis=1)
+    benign_distance = LedoitWolf().fit(train_x[train_y == "benign"]) if score == "distance" else None
+    novelty_cal = (
+        benign_distance.mahalanobis(cal_x) if benign_distance is not None
+        else 1 - cal_prob.max(axis=1)
+    )
     remaining = len(cal_prob) // 100 - int(gate_cal.sum())
     candidates = np.sort(novelty_cal[~gate_cal])
     novelty_threshold = candidates[-remaining - 1]
@@ -41,7 +46,10 @@ def run_fold(source, target, family, seed):
     eligible = [row for row in picked if row[1] in ("benign", *FAMILIES)]
     test_x, y = arrays(eligible)
     prob = model.predict_proba(test_x)
-    novelty = 1 - prob.max(axis=1)
+    novelty = (
+        benign_distance.mahalanobis(test_x) if benign_distance is not None
+        else 1 - prob.max(axis=1)
+    )
     rejected = novelty > novelty_threshold
     gate = prob[:, attack_column] > gate_threshold
     pred = np.where(rejected, "UNKNOWN", np.where(gate, "known_attack", "benign"))
@@ -71,6 +79,7 @@ def main():
     parser.add_argument("unsw", type=Path)
     parser.add_argument("ton", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--score", choices=("msp", "distance"), default="msp")
     args = parser.parse_args()
     unsw, ua = load(args.unsw, ("2015-01-23", "2015-02-01"), 0.06, family_labels=True)
     print("UNSW scanned", flush=True)
@@ -78,12 +87,13 @@ def main():
     if (ua["rows"], ta["rows"]) != (2_365_424, 27_520_260):
         raise ValueError("unexpected full asset row count")
     results = [
-        {"direction": direction, **run_fold(source[seed], target[seed], family, seed)}
+        {"direction": direction, **run_fold(source[seed], target[seed], family, seed, args.score)}
         for direction, source, target in (("UNSW-to-TON", unsw, ton), ("TON-to-UNSW", ton, unsw))
         for family in FAMILIES
         for seed in SEEDS
     ]
     args.out.write_text(json.dumps({"scope": "shared publisher labels; temporal exploratory pilot",
+                                    "novelty_score": args.score,
                                     "audit": {"UNSW": ua, "TON": ta},
                                     "results": results}, indent=2) + "\n")
 
