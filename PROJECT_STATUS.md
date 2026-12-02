@@ -311,3 +311,9 @@
   family and direction. It distinguishes explicit UNKNOWN recall,
   UNKNOWN-only benign FPR and total benign FPR. Verified the preview,
   unchanged table and byte-identical SVG across the two aggregate sets.
+
+## Paired seed sensitivity
+
+- Added within-seed distance-minus-MSP differences with observed ranges
+  for strict recall and the two benign FPR definitions. Verified
+  identical rendering from the original and clean-replay aggregates.

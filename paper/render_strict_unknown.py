@@ -122,5 +122,29 @@ def main():
             print("| " + " | ".join([direction, family, *cells, f"{100 * difference:+.2f}"]) + " |")
 
 
+    print()
+    print("## Paired differences across sampling seeds")
+    print()
+    print("Each cell is benign distance minus MSP in percentage points,")
+    print("reported as mean [minimum, maximum] of within-seed differences.")
+    print("These descriptive ranges are not confidence intervals.")
+    print()
+    print("| Direction | Held out | Strict recall difference | UNKNOWN FPR difference | Total FPR difference |")
+    print("| --- | --- | ---: | ---: | ---: |")
+    for direction in DIRECTIONS:
+        for family in FAMILIES:
+            cells = []
+            for metric in ("strict_unknown_recall", "benign_unknown_fpr", "benign_total_alert_fpr"):
+                differences = [
+                    100 * (second[direction, family, seed][metric]
+                           - first[direction, family, seed][metric])
+                    for seed in SEEDS
+                ]
+                cells.append(
+                    f"{mean(differences):+.2f} [{min(differences):+.2f}, {max(differences):+.2f}]"
+                )
+            print("| " + " | ".join([direction, family, *cells]) + " |")
+
+
 if __name__ == "__main__":
     main()

@@ -37,3 +37,16 @@ The last column is benign-distance minus MSP total benign FPR.
 | UNSW-to-TON | backdoor | 0 (0.00%) | 630 (95.45%) | -0.76 |
 | TON-to-UNSW | dos | 81 (17.21%) | 0 (0.00%) | +13.39 |
 | TON-to-UNSW | backdoor | 36 (10.01%) | 0 (0.00%) | +20.10 |
+
+## Paired differences across sampling seeds
+
+Each cell is benign distance minus MSP in percentage points,
+reported as mean [minimum, maximum] of within-seed differences.
+These descriptive ranges are not confidence intervals.
+
+| Direction | Held out | Strict recall difference | UNKNOWN FPR difference | Total FPR difference |
+| --- | --- | ---: | ---: | ---: |
+| UNSW-to-TON | dos | +33.28 [+31.34, +35.15] | +0.59 [+0.21, +0.89] | -0.86 [-1.09, -0.74] |
+| UNSW-to-TON | backdoor | -95.30 [-95.91, -94.93] | +0.84 [+0.47, +1.09] | -0.76 [-0.96, -0.53] |
+| TON-to-UNSW | dos | +55.58 [+53.42, +59.17] | +68.13 [+59.92, +72.56] | +13.39 [+4.54, +18.28] |
+| TON-to-UNSW | backdoor | +55.53 [+46.43, +61.16] | +72.11 [+71.92, +72.25] | +20.10 [+18.75, +21.23] |
