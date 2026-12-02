@@ -47,6 +47,13 @@ def load_paired(directory):
     return reports
 
 
+def paired_differences(first, second, direction, family, metric):
+    return [
+        100 * (second[direction, family, seed][metric] - first[direction, family, seed][metric])
+        for seed in SEEDS
+    ]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
@@ -135,11 +142,7 @@ def main():
         for family in FAMILIES:
             cells = []
             for metric in ("strict_unknown_recall", "benign_unknown_fpr", "benign_total_alert_fpr"):
-                differences = [
-                    100 * (second[direction, family, seed][metric]
-                           - first[direction, family, seed][metric])
-                    for seed in SEEDS
-                ]
+                differences = paired_differences(first, second, direction, family, metric)
                 cells.append(
                     f"{mean(differences):+.2f} [{min(differences):+.2f}, {max(differences):+.2f}]"
                 )

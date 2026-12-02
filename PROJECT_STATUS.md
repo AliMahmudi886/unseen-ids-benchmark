@@ -317,3 +317,10 @@
 - Added within-seed distance-minus-MSP differences with observed ranges
   for strict recall and the two benign FPR definitions. Verified
   identical rendering from the original and clean-replay aggregates.
+
+## Graph of paired seed differences
+
+- Added Figure 5 with mean and observed min/max within-seed differences
+  for strict UNKNOWN recall, UNKNOWN-only benign FPR and total benign
+  FPR. Verified byte-identical fresh and historical SVGs, unchanged
+  table and Figure 4, and visually inspected the new rendering.

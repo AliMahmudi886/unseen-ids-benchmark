@@ -118,3 +118,9 @@ generate the paired score comparison from both strict UNKNOWN aggregates.
 ```powershell
 py -3.11 -B paper/render_strict_unknown_figure.py --runs $scratch
 ```
+
+To regenerate the within-seed difference figure with observed ranges:
+
+```powershell
+py -3.11 -B paper/render_strict_unknown_figure.py --runs $scratch --paired
+```
