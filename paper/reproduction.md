@@ -86,3 +86,13 @@ The replay checks compare with previously generated local aggregates. A
 separate-host reproduction of the same benchmark would verify portability.
 Testing the research hypothesis on independent capture groups requires
 additional lineage and data support.
+
+## Alert burden figure
+
+Use Python 3.11 with Matplotlib 3.10.0 to regenerate the SVG from the
+matched-transfer aggregate. The figure uses only the destination confusion
+counts and test sizes from that output.
+
+```powershell
+py -3.11 -B paper/render_alert_burden.py --runs $scratch
+```

@@ -72,6 +72,14 @@ panels produced 454 and 581 alerts per 1,000 flows, respectively. These
 rates summarize sampling seeds equally and reflect the different attack
 prevalences of the two panels. They quantify alert burden in the benchmark.
 
+![Stacked bars comparing 454 alerts per 1,000 flows for UNSW-to-TON with 581 for TON-to-UNSW. False alerts dominate both bars.](figures/alert_burden.svg)
+
+*Figure 1. Destination alert burden in matched binary transfer. Stacked
+segments show mean attack and false alerts per 1,000 destination flows
+at the frozen source threshold. Whiskers show the observed minimum and
+maximum total alert rate across three sampling seeds. Precision labels
+average seed-level precision. The sampled target prevalences differ.*
+
 ### Single-feature removal under matched transfer
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). These are retrospective sensitivity checks across the tested feature subsets. No ablation was selected for deployment from target metrics.

@@ -254,3 +254,10 @@
   matched-transfer confusion matrix. Regenerated the same table from both
   historical and fresh-environment outputs and added interpretation to the
   manuscript. All 17 research tests passed.
+
+## Destination alert burden figure
+
+- Added a stacked SVG and renderer for true and false destination alerts
+  per 1,000 flows, with precision and observed seed ranges. Embedded the
+  figure in the manuscript. Visually inspected a raster preview and
+  verified identical SVG bytes from the historical and fresh aggregates.
