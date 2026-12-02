@@ -46,3 +46,16 @@ conditional requirements, with no change to the tested thresholds.
 | --- | ---: | ---: | ---: | ---: |
 | UNSW-to-TON | 61.71% | 2.029% | 0.676% | 0.225% |
 | TON-to-UNSW | 60.70% | 1.090% | 0.363% | 0.121% |
+
+## Uniform alerts at the same alert volume
+
+For each destination fold, a uniform sample of the same number of
+alerts has expected precision equal to attack prevalence and
+expected attack recall equal to the alerted fraction of test flows.
+The baseline is analytical and uses target labels only for evaluation.
+Precision lift is the mean of per-seed model-to-baseline ratios.
+
+| Direction | Model precision | Uniform precision | Model recall | Uniform recall | Precision lift |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| UNSW-to-TON | 20.30% | 41.32% | 22.32% | 45.43% | 0.491x |
+| TON-to-UNSW | 1.10% | 5.34% | 11.99% | 58.10% | 0.206x |

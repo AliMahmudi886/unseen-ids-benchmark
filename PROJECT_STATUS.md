@@ -284,3 +284,9 @@
   precision values under fixed observed recall. Verified identical
   rendering from both aggregate sets. The limits express requirements
   under an assumption and do not establish achievable operating points.
+
+## Equal-volume uniform alert reference
+
+- Compared destination threshold performance with expected uniform
+  selection at the same alert count per fold. Historical and clean-replay
+  aggregates rendered identically. All 17 research tests passed.

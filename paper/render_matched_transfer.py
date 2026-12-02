@@ -117,5 +117,33 @@ def main():
         print("| " + " | ".join([direction, f"{observed:.2%}", *(f"{limit:.3%}" for limit in limits)]) + " |")
 
 
+    print()
+    print("## Uniform alerts at the same alert volume")
+    print()
+    print("For each destination fold, a uniform sample of the same number of")
+    print("alerts has expected precision equal to attack prevalence and")
+    print("expected attack recall equal to the alerted fraction of test flows.")
+    print("The baseline is analytical and uses target labels only for evaluation.")
+    print("Precision lift is the mean of per-seed model-to-baseline ratios.")
+    print()
+    print("| Direction | Model precision | Uniform precision | Model recall | Uniform recall | Precision lift |")
+    print("| --- | ---: | ---: | ---: | ---: | ---: |")
+    for direction in directions:
+        panels = [row["external"] for row in rows if row["direction"] == direction]
+        precision, volume = zip(*(operating_metrics(panel) for panel in panels))
+        prevalence = [panel["attack_prevalence"] for panel in panels]
+        recall = mean(panel["recall"] for panel in panels)
+        model_precision = "Unavailable"
+        lift = "Unavailable"
+        if None not in precision:
+            model_precision = f"{mean(precision):.2%}"
+            if min(prevalence) > 0:
+                lift = f"{mean(value / base for value, base in zip(precision, prevalence)):.3f}x"
+        print(
+            f"| {direction} | {model_precision} | {mean(prevalence):.2%} | "
+            f"{recall:.2%} | {mean(volume) / 1000:.2%} | {lift} |"
+        )
+
+
 if __name__ == "__main__":
     main()

@@ -105,6 +105,16 @@ A threshold change could alter recall as well as FPR. The 25% value is
 illustrative and does not specify a deployment acceptance target.
 [Conditional FPR limits](matched_transfer_table.md#benign-fpr-limits-for-illustrative-precision-targets)
 
+We also computed a uniform-selection reference with the same number of
+destination alerts in each seed. Its expected precision was the sampled
+attack prevalence, and its expected recall was the alerted fraction of all
+flows. The transferred model recovered 22.32% and 11.99% of attacks in
+the two directions, compared with expected recalls of 45.43% and 58.10%
+for uniform selection. The reference uses the model's observed alert
+volume for evaluation and provides an equal-volume comparison on each
+target panel.
+[Uniform selection reference](matched_transfer_table.md#uniform-alerts-at-the-same-alert-volume)
+
 ### Single-feature removal under matched transfer
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). These are retrospective sensitivity checks across the tested feature subsets. No ablation was selected for deployment from target metrics.
