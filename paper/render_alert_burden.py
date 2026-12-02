@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from render_matched_transfer import ROOT, common_prevalence_metrics, operating_metrics
+from render_matched_transfer import ROOT, common_prevalence_metrics, operating_metrics, precision_lift
 
 DIRECTIONS = ("UNSW-to-TON", "TON-to-UNSW")
 SEEDS = (17, 31, 73)
@@ -21,7 +21,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
     parser.add_argument("--output", type=Path)
-    parser.add_argument("--common-prevalence", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--common-prevalence", action="store_true")
+    mode.add_argument("--uniform-reference", action="store_true")
     args = parser.parse_args()
     report = json.loads((args.runs / "uq-matched-transfer.json").read_text(encoding="utf-8"))
     rows = report["results"]
@@ -31,7 +33,10 @@ def main():
         raise ValueError("expected exactly one record per direction and seed")
 
     matplotlib.rcParams["svg.hashsalt"] = "unseen-ids-alert-burden"
-    if args.common_prevalence:
+    if args.uniform_reference:
+        fig = plot_uniform_reference(rows)
+        filename = "uniform_alert_comparison.svg"
+    elif args.common_prevalence:
         fig = plot_common_prevalence(by_fold)
         filename = "alert_burden_common_prevalence.svg"
     else:
@@ -69,6 +74,39 @@ def plot_common_prevalence(by_fold):
         axis.grid(axis="y", alpha=0.25)
         axis.spines[["top", "right"]].set_visible(False)
     axes[0].legend(loc="lower right", frameon=False)
+    return fig
+
+
+def plot_uniform_reference(rows):
+    fig, axis = plt.subplots(figsize=(8, 3.8), layout="constrained")
+    fig.suptitle("Model precision relative to equal-volume random alerts", fontweight="bold")
+    axis.axvline(1, color="#414b59", linestyle="--", label="Random reference (1×)")
+    for index, direction in enumerate(DIRECTIONS):
+        direction_rows = [row for row in rows if row["direction"] == direction]
+        source, target = (
+            precision_lift([row[panel] for row in direction_rows])
+            for panel in ("within", "external")
+        )
+        if source is None or target is None or min(source, target) <= 0:
+            raise ValueError("the logarithmic plot requires positive precision lift")
+        axis.plot([target, source], [index, index], color="#a6adb7", zorder=1)
+        for value, label, color, marker in (
+            (source, "Source test", "#187675", "o"),
+            (target, "Destination test", "#a15016", "s"),
+        ):
+            axis.scatter(value, index, marker=marker, color=color, s=60, zorder=2,
+                         label=label if index == 0 else None)
+            axis.annotate(f"{value:.3f}×", (value, index), xytext=(0, 9),
+                          textcoords="offset points", ha="center", color=color)
+    axis.set_xscale("log")
+    axis.set_xlim(0.13, 14)
+    axis.set_xticks([0.2, 0.5, 1, 2, 5, 10], ["0.2×", "0.5×", "1×", "2×", "5×", "10×"])
+    axis.set_yticks(range(len(DIRECTIONS)), ("UNSW → TON", "TON → UNSW"))
+    axis.set_ylim(1.48, -0.5)
+    axis.set_xlabel("Model precision ÷ expected random precision (log scale)")
+    axis.grid(axis="x", alpha=0.25)
+    axis.spines[["top", "right"]].set_visible(False)
+    axis.legend(loc="upper center", bbox_to_anchor=(0.5, -0.22), ncols=3, frameon=False)
     return fig
 
 

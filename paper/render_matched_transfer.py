@@ -34,6 +34,17 @@ def common_prevalence_metrics(panels, prevalence):
     return mean(volumes), precision
 
 
+def precision_lift(panels):
+    ratios = []
+    for panel in panels:
+        precision, _ = operating_metrics(panel)
+        prevalence = panel["attack_prevalence"]
+        if precision is None or prevalence <= 0:
+            return None
+        ratios.append(precision / prevalence)
+    return mean(ratios)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
@@ -135,11 +146,10 @@ def main():
             prevalence = [panel["attack_prevalence"] for panel in panels]
             recall = mean(panel["recall"] for panel in panels)
             model_precision = "Unavailable"
-            lift = "Unavailable"
             if None not in precision:
                 model_precision = f"{mean(precision):.2%}"
-                if min(prevalence) > 0:
-                    lift = f"{mean(value / base for value, base in zip(precision, prevalence)):.3f}x"
+            ratio = precision_lift(panels)
+            lift = f"{ratio:.3f}x" if ratio is not None else "Unavailable"
             print(
                 f"| {direction} | {panel_name} | {model_precision} | {mean(prevalence):.2%} | "
                 f"{recall:.2%} | {mean(volume) / 1000:.2%} | {lift} |"

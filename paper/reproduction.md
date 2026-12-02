@@ -103,3 +103,9 @@ prevalences from the same aggregate:
 ```powershell
 py -3.11 -B paper/render_alert_burden.py --runs $scratch --common-prevalence
 ```
+
+To regenerate the source and destination comparison with uniform alerts:
+
+```powershell
+py -3.11 -B paper/render_alert_burden.py --runs $scratch --uniform-reference
+```

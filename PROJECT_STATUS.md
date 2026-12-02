@@ -297,3 +297,10 @@
   The compared models exceeded the reference locally and fell below it
   on the destination panels. The comparison is descriptive and uses
   the frozen thresholds and original panel compositions.
+
+## Uniform alert comparison figure
+
+- Added the source/destination precision ratio figure with a parity
+  reference. The table and chart share the same seed-level calculation.
+  Inspected the preview, verified figure identity from both sets of
+  aggregates and ran all 17 research tests.
