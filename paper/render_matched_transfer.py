@@ -20,6 +20,20 @@ def operating_metrics(panel):
     return precision, 1000 * alerts / total
 
 
+def common_prevalence_metrics(panels, prevalence):
+    volumes = []
+    precisions = []
+    for panel in panels:
+        true_alert_rate = prevalence * panel["recall"]
+        false_alert_rate = (1 - prevalence) * panel["fpr"]
+        alert_rate = true_alert_rate + false_alert_rate
+        volumes.append(1000 * alert_rate)
+        if alert_rate:
+            precisions.append(true_alert_rate / alert_rate)
+    precision = mean(precisions) if len(precisions) == len(panels) else None
+    return mean(volumes), precision
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
@@ -75,17 +89,9 @@ def main():
     for prevalence in (0.01, 0.05, 0.10):
         for direction in directions:
             panels = [row["external"] for row in rows if row["direction"] == direction]
-            volumes = []
-            precisions = []
-            for panel in panels:
-                true_alert_rate = prevalence * panel["recall"]
-                false_alert_rate = (1 - prevalence) * panel["fpr"]
-                alert_rate = true_alert_rate + false_alert_rate
-                volumes.append(1000 * alert_rate)
-                if alert_rate:
-                    precisions.append(true_alert_rate / alert_rate)
-            precision = f"{mean(precisions):.2%}" if len(precisions) == len(panels) else "Unavailable"
-            print(f"| {direction} | {prevalence:.0%} | {mean(volumes):.2f} | {precision} |")
+            volume, precision = common_prevalence_metrics(panels, prevalence)
+            precision_label = f"{precision:.2%}" if precision is not None else "Unavailable"
+            print(f"| {direction} | {prevalence:.0%} | {volume:.2f} | {precision_label} |")
 
 
 if __name__ == "__main__":

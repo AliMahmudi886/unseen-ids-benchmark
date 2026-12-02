@@ -96,3 +96,10 @@ counts and test sizes from that output.
 ```powershell
 py -3.11 -B paper/render_alert_burden.py --runs $scratch
 ```
+
+To regenerate the two-panel figure at common hypothetical attack
+prevalences from the same aggregate:
+
+```powershell
+py -3.11 -B paper/render_alert_burden.py --runs $scratch --common-prevalence
+```

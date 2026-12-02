@@ -11,7 +11,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-from render_matched_transfer import ROOT, operating_metrics
+from render_matched_transfer import ROOT, common_prevalence_metrics, operating_metrics
 
 DIRECTIONS = ("UNSW-to-TON", "TON-to-UNSW")
 SEEDS = (17, 31, 73)
@@ -20,7 +20,8 @@ SEEDS = (17, 31, 73)
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
-    parser.add_argument("--output", type=Path, default=ROOT / "paper/figures/alert_burden.svg")
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--common-prevalence", action="store_true")
     args = parser.parse_args()
     report = json.loads((args.runs / "uq-matched-transfer.json").read_text(encoding="utf-8"))
     rows = report["results"]
@@ -30,6 +31,48 @@ def main():
         raise ValueError("expected exactly one record per direction and seed")
 
     matplotlib.rcParams["svg.hashsalt"] = "unseen-ids-alert-burden"
+    if args.common_prevalence:
+        fig = plot_common_prevalence(by_fold)
+        filename = "alert_burden_common_prevalence.svg"
+    else:
+        fig = plot_observed(by_fold)
+        filename = "alert_burden.svg"
+    output = args.output or ROOT / "paper/figures" / filename
+    svg = StringIO()
+    fig.savefig(svg, format="svg", metadata={"Date": None})
+    lines = (line.rstrip() for line in svg.getvalue().splitlines())
+    output.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+
+
+def plot_common_prevalence(by_fold):
+    fig, axes = plt.subplots(1, 2, figsize=(9, 4), layout="constrained")
+    fig.suptitle("Destination alerts at common hypothetical attack prevalences", fontweight="bold")
+    prevalences = (0.01, 0.05, 0.10)
+    styles = (
+        ("UNSW → TON", "#187675", "o", "-"),
+        ("TON → UNSW", "#a15016", "s", "--"),
+    )
+    for direction, (label, color, marker, linestyle) in zip(DIRECTIONS, styles):
+        panels = [by_fold[direction, seed] for seed in SEEDS]
+        volume, precision = zip(*(common_prevalence_metrics(panels, p) for p in prevalences))
+        if None in precision:
+            raise ValueError("precision requires alerts in every scenario")
+        for axis, values in zip(axes, (volume, [100 * value for value in precision])):
+            axis.plot([100 * p for p in prevalences], values, label=label, color=color,
+                      marker=marker, linestyle=linestyle)
+
+    for axis, title, ymax in zip(axes, ("Alerts per 1,000 flows", "Alert precision (%)"), (700, 4.5)):
+        axis.set_title(title, loc="left")
+        axis.set_xlabel("Hypothetical attack prevalence")
+        axis.set_xticks([1, 5, 10], ["1%", "5%", "10%"])
+        axis.set_ylim(0, ymax)
+        axis.grid(axis="y", alpha=0.25)
+        axis.spines[["top", "right"]].set_visible(False)
+    axes[0].legend(loc="lower right", frameon=False)
+    return fig
+
+
+def plot_observed(by_fold):
     fig, axis = plt.subplots(figsize=(8, 3.6), layout="constrained")
     fig.suptitle("Destination alert burden by transfer direction", fontweight="bold")
     for index, direction in enumerate(DIRECTIONS):
@@ -55,10 +98,7 @@ def main():
     axis.set_axisbelow(True)
     axis.spines[["top", "right"]].set_visible(False)
     axis.legend(loc="upper center", bbox_to_anchor=(0.5, 1.18), ncols=2, frameon=False)
-    svg = StringIO()
-    fig.savefig(svg, format="svg", metadata={"Date": None})
-    lines = (line.rstrip() for line in svg.getvalue().splitlines())
-    args.output.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    return fig
 
 
 if __name__ == "__main__":

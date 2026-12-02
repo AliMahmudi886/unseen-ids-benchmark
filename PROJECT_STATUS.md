@@ -269,3 +269,11 @@
   Historical and fresh aggregates rendered identically. The manuscript
   reports the alert-volume reversal at common prevalence as descriptive
   sensitivity. All 17 research tests passed.
+
+## Common-prevalence alert figure
+
+- Added the two-panel SVG for alert volume and precision at 1%, 5%, and
+  10% hypothetical prevalence. The table and figure share the reweighting
+  calculation. Visually inspected the preview, reproduced the new SVG
+  byte-for-byte from fresh and reference aggregates, and verified the
+  original table and observed-prevalence figure were unchanged.
