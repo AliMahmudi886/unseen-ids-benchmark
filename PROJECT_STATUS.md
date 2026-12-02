@@ -227,3 +227,9 @@
 ## Held-out alert decomposition
 
 - Derived known-attack alert counts on held-out families from strict and any-alert metrics for each paired fold. Added the outcome breakdown and paired total benign FPR changes to the manuscript table and product mapping. The renderer reconciles integer counts and reproduces exactly from both historical and fresh-environment outputs. All 17 research tests passed.
+
+## Public reproduction navigation
+
+- Verified anonymous checkout of the public GitHub repository. Replaced
+  table links to ignored run artifacts with reproducible file names and
+  direct relative links to the reproduction guide.

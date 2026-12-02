@@ -1,8 +1,9 @@
 # Strict UNKNOWN transfer
 
-- [Maximum softmax uncertainty](../runs/uq-strict-unknown-transfer.json)
-- [Benign distance](../runs/uq-strict-unknown-transfer-benign-distance.json)
+- Maximum softmax uncertainty uses `runs/uq-strict-unknown-transfer.json`.
+- Benign distance uses `runs/uq-strict-unknown-transfer-benign-distance.json`.
 
+Generate both aggregates using the [reproduction guide](reproduction.md).
 Cells show the mean [minimum, maximum] over three sampling seeds.
 Strict recall counts explicit UNKNOWN outcomes among held-out family flows.
 Any-alert recall also counts known-attack alerts on those flows.

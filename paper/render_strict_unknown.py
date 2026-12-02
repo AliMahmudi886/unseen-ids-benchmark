@@ -50,8 +50,9 @@ def main():
     print("# Strict UNKNOWN transfer")
     print()
     for method, filename in INPUTS.items():
-        print(f"- [{method}](../runs/{filename})")
+        print(f"- {method} uses `runs/{filename}`.")
     print()
+    print("Generate both aggregates using the [reproduction guide](reproduction.md).")
     print("Cells show the mean [minimum, maximum] over three sampling seeds.")
     print("Strict recall counts explicit UNKNOWN outcomes among held-out family flows.")
     print("Any-alert recall also counts known-attack alerts on those flows.")

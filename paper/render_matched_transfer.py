@@ -22,7 +22,9 @@ def main():
 
     print("# Matched transfer")
     print()
-    print("Source [recorded run](../runs/uq-matched-transfer.json). Cells report the")
+    print("The source aggregate is `runs/uq-matched-transfer.json`.")
+    print("Generate it using the [reproduction guide](reproduction.md).")
+    print("Cells report the")
     print("mean and observed range across seeds 17, 31 and 73. These ranges describe")
     print("sampling sensitivity and do not estimate independent-capture uncertainty.")
     print("AP is average precision. Prevalence is the positive-class fraction.")

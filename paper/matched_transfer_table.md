@@ -1,6 +1,8 @@
 # Matched transfer
 
-Source [recorded run](../runs/uq-matched-transfer.json). Cells report the
+The source aggregate is `runs/uq-matched-transfer.json`.
+Generate it using the [reproduction guide](reproduction.md).
+Cells report the
 mean and observed range across seeds 17, 31 and 73. These ranges describe
 sampling sensitivity and do not estimate independent-capture uncertainty.
 AP is average precision. Prevalence is the positive-class fraction.
