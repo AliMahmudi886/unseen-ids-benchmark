@@ -23,3 +23,47 @@ Use seeds 17, 31 and 73, training-only fitted preprocessing and nuisance-path ex
 Study both classifier and novelty explanations using SHAP, grouped permutation and IG where applicable. Use source-only backgrounds, compare top-k overlap, rank/sign consistency and model randomization. Sample correct predictions, false positives, false negatives, unknowns, and high- and low-confidence cases under fixed rules. Explain model dependence, with no causal attribution.
 
 For each run save resolved config, input and split hashes, code revision, seeds, environment, timing, RSS, checkpoint, private predictions, aggregate metrics and underlying plot data. Generate manuscript tables directly from verified aggregate outputs.
+
+## Confirmatory group eligibility
+
+The local UQ inputs support temporal partitioning and endpoint overlap
+audits. Current artifact inventory contains the two NetFlow releases and
+their feature dictionaries, with no companion original UNSW or TON event
+and capture files under the raw-data root. Neither release provides a
+per-flow capture or event identifier. Both recorded temporal splits share
+endpoints across training and internal test. The status of independent
+groups for the primary comparison is therefore unavailable in both
+directions.
+
+Before fitting group thresholds, freeze a release-specific crosswalk from
+original capture manifests and event metadata to the NetFlow derivatives.
+Record timestamp conventions, tuple direction and match tolerances. Audit
+unique, ambiguous and unmatched joins by source, family and benign status.
+Attack event matches alone provide no benign calibration grouping. Use
+capture or independently documented collection units for benign flows,
+verify disjointness and duplicate co-location across roles, and report group
+support after exclusions. If these conditions cannot be established, leave
+the primary comparison unestimated and retain the temporal experiments as
+exploratory evidence.
+
+### Publisher metadata acquisition order
+
+The official UNSW-NB15 catalog identifies UNSW-NB15_GT.csv and
+UNSW-NB15_LIST_EVENTS.csv. The official TON_IoT catalog identifies the
+SecurityEvents_GroundTruth_datasets folder and describes timestamped
+security events. Acquire and inventory those metadata assets first.
+Obtain capture names, time coverage and collection-unit provenance
+separately. The NetFlow v3 paper documents conversion and label assignment
+but the local release CSVs lack per-flow capture identifiers.
+
+| Candidate asset | Verification before use |
+| --- | --- |
+| UNSW-NB15 event and ground-truth tables | Hash original files, read field definitions and establish the timestamp convention and expected event coverage. |
+| TON_IoT network ground truth | Identify the network subset, hash originals and verify how the event intervals relate to the derivative release. |
+| Original capture inventory for both releases | Obtain capture boundaries and evidence that each proposed benign group represents a distinct collection unit. Where overlap or group lineage remains ambiguous, leave those folds ineligible. |
+
+Sources [UNSW-NB15 catalog](https://research.unsw.edu.au/projects/unsw-nb15-dataset),
+[TON_IoT catalog](https://research.unsw.edu.au/projects/toniot-datasets),
+and [NetFlow v3 conversion methodology](https://arxiv.org/html/2503.04404v3#S4.SS2).
+The source catalogs were checked on 2026-12-02. Artifact contents and join
+coverage were not verified in this step.

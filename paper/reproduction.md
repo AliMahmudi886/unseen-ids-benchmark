@@ -1,0 +1,75 @@
+# Reproducing the transfer results
+
+The paper uses the UQ NetFlow v3 derivatives NF-UNSW-NB15-v3 and
+NF-ToN-IoT-v3. Obtain the two releases from the publisher, check the
+embedded BagIt manifests, and keep both CSVs outside version control.
+The expected data row counts are 2,365,424 and 27,520,260. See
+[dataset notes](../data/README.md) and [acquisition history](../PROJECT_STATUS.md).
+
+The recorded environment is Python 3.12.0 with
+[package pins](requirements-replay.txt). From the repository root in
+PowerShell, set the two paths to the extracted CSVs. The commands below
+write new outputs to a dedicated scratch directory.
+
+```powershell
+$scratch = Join-Path ([System.IO.Path]::GetTempPath()) ('unseen-ids-' + [guid]::NewGuid())
+New-Item -ItemType Directory -Path $scratch | Out-Null
+py -3.12 -m venv "$scratch/venv"
+$python = Join-Path $scratch 'venv/Scripts/python.exe'
+& $python -m pip install -r paper/requirements-replay.txt
+$unsw = 'PATH_TO_NF-UNSW-NB15-v3.csv'
+$ton = 'PATH_TO_NF-ToN-IoT-v3.csv'
+& $python -B scripts/matched_transfer.py $unsw $ton (Join-Path $scratch 'uq-matched-transfer.json')
+& $python -B scripts/strict_unknown_transfer.py $unsw $ton (Join-Path $scratch 'uq-strict-unknown-transfer.json')
+& $python -B scripts/strict_unknown_transfer.py $unsw $ton (Join-Path $scratch 'uq-strict-unknown-transfer-benign-distance.json') --score distance
+```
+
+Regenerate both tables directly from the scratch directory. Each renderer
+prints Markdown to stdout and defaults to the ignored repository run
+directory when the option is omitted.
+
+```powershell
+py -3.12 -B paper/render_matched_transfer.py --runs $scratch
+py -3.12 -B paper/render_strict_unknown.py --runs $scratch
+```
+
+Check audit counts, split endpoints, seed identifiers and confusion
+counts exactly. Compare floating-point scores and metrics with an
+explicit absolute tolerance. The per-direction estimates describe the
+two release contexts. The [group eligibility criteria](../docs/protocol.md#confirmatory-group-eligibility)
+apply before using the data to test the primary confirmatory hypothesis.
+
+## Clean-environment temporal smoke test
+
+This command was exercised after installing the pinned Windows wheels
+in a fresh Python 3.12.0 environment on the same host. Dependency
+validation and 17 repository tests passed. All 22 shared substantive
+fields matched the historical seed-17 reference. The scope text changed
+and the current script records the dataset name in a separate field.
+
+```powershell
+& $python -m pip check
+$env:PYTHONPATH = 'src'
+& $python -B -m unittest discover -s tests -q
+& $python -B scripts/temporal_pilot.py $unsw (Join-Path $scratch 'temporal.json') --deduplicate --source-calibration
+```
+
+The same fresh environment was also used for all 30 transfer records.
+The aggregates matched the historical results within absolute tolerance
+1e-12 after accounting for the optional model-variant and score-name
+metadata. Both regenerated Markdown tables matched exactly. This exercise
+used the same host and input releases.
+
+## Evidence available for replication
+
+| Result | Verified here | Requirements for external replication |
+| --- | --- | --- |
+| UNSW temporal pilot | Fresh environment on the original Windows host. Seed 17 and 22 substantive fields matched. | Verified UNSW v3 CSV, package pins and the temporal command above. |
+| Binary transfer table | Six folds replayed from both full releases in the fresh environment. Both directions and all seeds matched. | Both verified v3 CSVs, matched-transfer command and renderer above. |
+| Strict UNKNOWN table | Twenty-four folds replayed in the fresh environment. Both scores, directions and held-out labels matched. | Both verified v3 CSVs, both strict UNKNOWN commands and the paired renderer above. |
+| Group-aware primary comparison | Group eligibility remains unverified. No confirmatory result. | Release-specific capture and event lineage, independently documented benign groups, sufficient support and a frozen group split. |
+
+The replay checks compare with previously generated local aggregates. A
+separate-host reproduction of the same benchmark would verify portability.
+Testing the research hypothesis on independent capture groups requires
+additional lineage and data support.

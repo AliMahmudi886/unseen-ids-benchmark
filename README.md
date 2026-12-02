@@ -23,6 +23,40 @@ py -3.12 -m pip install -e .
 py -3.12 -m unittest discover -s tests -v
 ```
 
-See [data instructions](data/README.md) for CICIoT2023, TON_IoT and UNSW-NB15. The diagram includes planned stages. Primary data acquisition has not been completed, and empirical detector results are pending. Benchmark generalization is limited by collection, available grouping metadata and compatible representations. Future work includes temporal and calibration drift, bounded target-aware adaptation and explanation stability.
+See [data instructions](data/README.md) for CICIoT2023, TON_IoT and UNSW-NB15. The diagram includes planned stages. Two UQ NetFlow v3 releases support the completed exploratory experiments. Independent capture provenance for the primary confirmatory comparison remains unresolved. Benchmark generalization is limited by collection, available grouping metadata and compatible representations. Future work includes temporal and calibration drift, bounded target-aware adaptation and explanation stability.
 
 For citations see [manuscript references](paper/references.bib). Cite dataset publishers independently.
+
+## Reproduced benchmark results
+
+At a 1% benign source calibration budget, mean destination benign false-alert
+rates were 61.71% for UNSW-to-TON and 60.70% for TON-to-UNSW, averaged over
+three sampling seeds. The strict UNKNOWN experiments also distinguish
+withheld-family recognition from a generic attack alert. Both tables were
+regenerated from full-release reruns in a fresh environment on the same host.
+The primary group-aware calibration hypothesis remains untested.
+
+- [Binary transfer results](paper/matched_transfer_table.md)
+- [Strict UNKNOWN results](paper/strict_unknown_table.md)
+- [Reproduction and remaining validation](paper/reproduction.md)
+
+## SENTINELAI local desktop pilot
+
+SENTINELAI combines Sentinel (a guard or watchkeeper) and AI. The separate
+product workspace demonstrates evidence review and analyst disposition with
+scripted synthetic events. The observed false-alert rates motivate a separate
+validation gate before connecting a research detector to the pilot.
+See the [research-to-product mapping](RESEARCH_TO_PRODUCT_MAPPING.md).
+
+With the SENTINELAI workspace beside this repository, open the synthetic
+pilot from the research directory in PowerShell.
+
+```powershell
+.\scripts\open-sentinelai.ps1
+```
+
+To keep synthetic decision history in the product workspace, run:
+
+```powershell
+.\scripts\open-sentinelai.ps1 -Database '..\SENTINELAI\pilot-review.sqlite3'
+```

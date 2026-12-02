@@ -147,3 +147,83 @@
 - Ran 12 matched strict-UNKNOWN folds with squared Mahalanobis novelty distance and source-benign Ledoit-Wolf fitting. Verified sample counts, known attack gate thresholds, and per-fold source total alert FPR at or below 1% against the MSP run. Output: runs/uq-strict-unknown-transfer-benign-distance.json.
 - In TON-to-UNSW, strict recall increased on both held-out labels but UNKNOWN-only benign FPR exceeded 73% for both. In UNSW-to-TON, DoS recall rose to 34.29% while Backdoor recall fell to 0.15%. No comparator selected using target metrics.
 - All 17 tests passed. Original event files and independent capture groups are still unverified.
+
+## Parallel SENTINELAI and publication work
+
+- Started the approved synthetic intake increment in the separate local SENTINELAI workspace. These fixture tests do not contribute efficacy evidence to the research manuscript.
+- Updated the paper abstract and setup against recorded exploratory evidence. Before journal submission, pin a replay environment, verify original capture/event and benign group provenance or narrow the paper's claim, add a genuinely independent evaluation, and reconcile tables and references against frozen outputs. A negative-transfer benchmark framing is viable for further development if the group-aware hypothesis remains untestable, subject to a novelty and replication review.
+
+## Synthetic persistence and historical replay
+
+- SENTINELAI now supports transactional synthetic persistence through a local SQLite reference adapter while the local Docker engine is unavailable. Replayed the same fixture twice (two inserts, then zero); conflict rollback left only the original batch and events. Five local tests passed. PostgreSQL integration, role checks and durable case history remain pending.
+- Recomputed the UNSW seed-17 deduplicated temporal pilot with source calibration in an isolated temporary directory using the existing Python 3.12.0 environment. Nine fields matched runs/uq-temporal-pilot-probability-reliability.json (scalars within 1e-12; nested fields matched exactly). Package versions are captured in paper/requirements-replay.txt. This is a same-host replay, not an independent replication or a verified clean install.
+
+## Synthetic event review and matched-transfer paper table
+
+- Added local evidence review and ordered disposition history for one synthetic event per investigation. Eight fixture tests passed, including denial of reviewer writes and isolation of decision history between events. Fixture roles are caller-supplied. Authenticated access, retry-safe disposition requests and tamper-resistant audit remain product work.
+- Generated paper/matched_transfer_table.md with py -3.12 -B paper/render_matched_transfer.py. Verified that regeneration matches the saved table. The table covers six recorded runs with means and ranges for within-source and external panels. Corrected the UNSW-to-TON AUROC range endpoint in the manuscript from 0.34779 to 0.34778. No new model run or dataset was required.
+- Next product verification is an authenticated service boundary with replay-safe writes. Next paper verification is reconciliation of the strict-UNKNOWN tables and confirmatory evaluation using independent capture groups.
+
+## Retry-safe synthetic decisions and strict UNKNOWN paper table
+
+- Added optional request IDs for local synthetic disposition writes. Replays preserve history and conflicting reuse is rejected in the same SQLite transaction. Nine product tests passed. Service authentication remains open.
+- Produced paper/strict_unknown_table.md from the two recorded result files with paper/render_strict_unknown.py. Checked 12 paired folds per method, identical recorded eligible and withheld counts and known-gate thresholds, strict recall numerators, and the source 1% alert budget. Added the contrast between explicit UNKNOWN and any-alert recall to the paper. These are aggregate artifact checks. Model fitting and independent capture-group evaluation were outside this increment.
+- All 17 research tests passed with PYTHONPATH=src. The initial command without that setting resolved a different installed package and failed. Regeneration matched the checked-in-format table.
+
+## Fixture authentication and confirmatory eligibility
+
+- Added an in-process credential boundary for synthetic review. Verified invalid credentials, read-only reviewer behavior, mandatory request IDs and retry-safe analyst writes. Eleven product tests passed. Network transport, named user identities and production authorization remain pending.
+- Rechecked the local raw-input inventory and documented evidence requirements for confirming independent capture groups in docs/protocol.md. The primary comparison remains unestimated in both directions. Linked the gate in the manuscript and kept the hypothesis unchanged.
+
+## Synthetic recovery and six-fold matched transfer replay
+
+- Ran an end-to-end synthetic recovery exercise with SQLite backup, integrity and foreign-key verification, service reconstruction and retry checks against the restored database. Evidence and decision history survived. Neither intake nor decision retries inserted duplicates. All 12 product tests passed.
+- Recomputed the six matched binary transfer folds from the two full local UQ CSVs with the existing .venv Python 3.12.0 and pins. The global Python launcher initially lacked NumPy. Compared the fresh temporary JSON against runs/uq-matched-transfer.json. Zero mismatches with absolute tolerance 1e-12 after accepting the current optional omitted_feature=null field. All 17 research tests passed.
+- Added paper/reproduction.md and updated the manuscript. Strict UNKNOWN tables still derive from recorded aggregates. Clean environment recreation, independent replication and capture-group validation remain pending.
+
+## Strict UNKNOWN replay and concurrent decision retries
+
+- Recomputed all 24 strict UNKNOWN runs from the complete local UQ CSVs in the existing Python 3.12 environment. The 12 MSP and 12 benign-distance folds matched stored audit counts, thresholds and metrics with 1e-12 absolute tolerance. The MSP output now explicitly labels the scoring method. Fresh Markdown table matched the saved table exactly. Both paper renderers accept a scratch run directory. Independent replication and capture-group validation remain outstanding.
+- Exercised concurrent disposition retries from two fixture service instances using separate SQLite connections. Both returned one identical decision history, with exactly one persisted entry. All 13 product and 17 research tests passed.
+
+## Fresh environment and competing disposition writes
+
+- Created a fresh temporary Python 3.12 virtual environment and installed the pinned wheels with isolated pip settings. Dependency consistency and all 17 research tests passed. Replayed the seed-17 deduplicated UNSW temporal pilot. All 22 shared substantive fields matched within 1e-12. Metadata differed in the scope text and new source field. Fresh-environment replay covered this pilot on the same machine.
+- Tested simultaneous submission of two different decisions with the same request ID through separate service instances. One write succeeded, the other failed with the conflict error, and history held exactly the winning decision. All 14 product tests passed.
+
+## Fresh-environment transfer and synthetic detection workflow
+
+- Replayed all six matched binary and 24 strict UNKNOWN folds in the freshly installed Python 3.12 environment. Audit and integer counts matched exactly, and floating values matched within 1e-12 after the documented metadata adjustments. Both tables matched exactly. All 17 research tests passed. Independent data/host replication and capture-group validation are still open.
+- Added versioned scripted detection and evidence references to the authenticated synthetic review result, with abstention on unrecognized inputs and independent analyst disposition. Added and ran demo.py. It accepted two rows, reconciled one duplicate and two rejections, and returned unknown_pattern and benign. All 16 product tests passed. Next product increment is a local review interface over the service.
+
+## Desktop review and replication evidence
+
+- Added the local Tk review window over the same authenticated fixture service. Exercised reviewer controls, analyst recording and event switching using a hidden Tk root. All 16 product tests passed. An interactive visual review is still open.
+- Added a replication evidence matrix to paper/reproduction.md covering the temporal pilot, two transfer experiments and the unestimated group-aware primary comparison. It distinguishes separate-host portability verification from independent capture validation.
+
+## Persistent desktop review and publisher provenance
+
+- Added optional persistent SQLite storage for the desktop fixture; the default remains temporary. Verified two launches against one temporary named database: the first stored an analyst decision and the second displayed it in read-only reviewer mode. All 16 product tests passed.
+- Checked the two official UNSW dataset catalogs and the NetFlow v3 methodology. Added an acquisition order and verification criteria for event tables and capture metadata. The catalog listings do not establish local acquisition, match coverage or independent benign groups.
+
+## Desktop launch from the research checkout
+
+- Added scripts/open-sentinelai.ps1 for the sibling product workspace and documented launch with and without a persistent database. Launched it from the research checkout and observed a SENTINELAI desktop window. The product database contained two synthetic events and passed SQLite integrity verification.
+- Rechecked the top level of Windows Downloads for names matching the original event metadata. No match was found there. Group eligibility remains open.
+
+## Analyst decision rationale
+
+- Added optional analyst rationale in the synthetic desktop review, persisted with the disposition and rendered in history. The SQLite schema change is applied on the next write, while legacy rows are readable before and after it.
+- Verified the analyst form, read-only reviewer, old history and changed-reason retry conflict on a backup copy of the user's database. All 16 product tests passed. The original database was opened read-only for the backup.
+
+## Desktop event export
+
+- Added versioned JSON export for the selected synthetic event through the existing authenticated review service. Verified reviewer export, matching evidence and history, Unicode rationale, absence of fixture credentials, cancellation and overwrite protection in an isolated Tk check. All 16 product tests passed.
+
+## Portfolio documentation and product naming
+
+- Documented SENTINELAI as Sentinel plus AI and clarified the research-to-product boundary in both READMEs. Updated the research README to reflect the reproduced transfer results and the unresolved confirmatory comparison. Linked the tables, reproduction guide and product mapping.
+
+## Held-out alert decomposition
+
+- Derived known-attack alert counts on held-out families from strict and any-alert metrics for each paired fold. Added the outcome breakdown and paired total benign FPR changes to the manuscript table and product mapping. The renderer reconciles integer counts and reproduces exactly from both historical and fresh-environment outputs. All 17 research tests passed.
