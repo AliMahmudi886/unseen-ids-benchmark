@@ -304,3 +304,10 @@
   reference. The table and chart share the same seed-level calculation.
   Inspected the preview, verified figure identity from both sets of
   aggregates and ran all 17 research tests.
+
+## Strict UNKNOWN recall and false-alert figure
+
+- Added Figure 4 comparing MSP and benign distance on each held-out
+  family and direction. It distinguishes explicit UNKNOWN recall,
+  UNKNOWN-only benign FPR and total benign FPR. Verified the preview,
+  unchanged table and byte-identical SVG across the two aggregate sets.

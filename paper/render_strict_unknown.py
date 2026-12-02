@@ -37,16 +37,22 @@ def load(directory, filename):
     return keyed
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
-    args = parser.parse_args()
-    reports = {method: load(args.runs, filename) for method, filename in INPUTS.items()}
+def load_paired(directory):
+    reports = {method: load(directory, filename) for method, filename in INPUTS.items()}
     first, second = reports.values()
     for key in first:
         for field in ("eligible", "excluded_unmapped", "unknown_count", "known_gate_threshold"):
             if first[key][field] != second[key][field]:
                 raise ValueError(f"paired fold {key} disagrees on {field}")
+    return reports
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    args = parser.parse_args()
+    reports = load_paired(args.runs)
+    first, second = reports.values()
 
     print("# Strict UNKNOWN transfer")
     print()

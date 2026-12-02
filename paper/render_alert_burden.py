@@ -43,6 +43,10 @@ def main():
         fig = plot_observed(by_fold)
         filename = "alert_burden.svg"
     output = args.output or ROOT / "paper/figures" / filename
+    save_svg(fig, output)
+
+
+def save_svg(fig, output):
     svg = StringIO()
     fig.savefig(svg, format="svg", metadata={"Date": None})
     lines = (line.rstrip() for line in svg.getvalue().splitlines())

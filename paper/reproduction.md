@@ -109,3 +109,12 @@ To regenerate the source and destination comparison with uniform alerts:
 ```powershell
 py -3.11 -B paper/render_alert_burden.py --runs $scratch --uniform-reference
 ```
+
+## Strict UNKNOWN comparison figure
+
+With the same Python 3.11 and Matplotlib 3.10.0 plotting environment,
+generate the paired score comparison from both strict UNKNOWN aggregates.
+
+```powershell
+py -3.11 -B paper/render_strict_unknown_figure.py --runs $scratch
+```
