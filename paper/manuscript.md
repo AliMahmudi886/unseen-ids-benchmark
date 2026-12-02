@@ -97,6 +97,14 @@ The right panel shows the percentage of alerts attributed to attack flows.
 Each point averages three seeds at the frozen source threshold after
 reweighting the destination class proportions.*
 
+At 1% hypothetical attack prevalence, a precision of 25% would require
+benign FPR at or below 0.676% for UNSW-to-TON and 0.363% for TON-to-UNSW
+if their observed destination recall were maintained. These conditional
+limits quantify the gap from the observed FPR above 60% in both directions.
+A threshold change could alter recall as well as FPR. The 25% value is
+illustrative and does not specify a deployment acceptance target.
+[Conditional FPR limits](matched_transfer_table.md#benign-fpr-limits-for-illustrative-precision-targets)
+
 ### Single-feature removal under matched transfer
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). These are retrospective sensitivity checks across the tested feature subsets. No ablation was selected for deployment from target metrics.

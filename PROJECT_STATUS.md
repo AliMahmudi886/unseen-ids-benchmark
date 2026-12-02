@@ -277,3 +277,10 @@
   calculation. Visually inspected the preview, reproduced the new SVG
   byte-for-byte from fresh and reference aggregates, and verified the
   original table and observed-prevalence figure were unchanged.
+
+## Conditional alert-budget limits
+
+- Added prevalence-conditioned benign FPR limits for illustrative alert
+  precision values under fixed observed recall. Verified identical
+  rendering from both aggregate sets. The limits express requirements
+  under an assumption and do not establish achievable operating points.

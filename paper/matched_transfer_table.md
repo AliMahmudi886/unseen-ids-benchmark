@@ -33,3 +33,16 @@ These scenarios model only a change in class proportions.
 | TON-to-UNSW | 5% | 582.64 | 1.03% |
 | UNSW-to-TON | 10% | 577.69 | 3.86% |
 | TON-to-UNSW | 10% | 558.29 | 2.15% |
+
+## Benign FPR limits for illustrative precision targets
+
+Assume 1% attack prevalence and hold each destination fold's recall
+fixed. For prevalence p, recall r and a desired precision q, the
+maximum benign FPR is p * r * (1 - q) / ((1 - p) * q).
+Cells average the resulting limits across seeds. These are
+conditional requirements, with no change to the tested thresholds.
+
+| Direction | Observed benign FPR | FPR limit for 10% precision | FPR limit for 25% precision | FPR limit for 50% precision |
+| --- | ---: | ---: | ---: | ---: |
+| UNSW-to-TON | 61.71% | 2.029% | 0.676% | 0.225% |
+| TON-to-UNSW | 60.70% | 1.090% | 0.363% | 0.121% |

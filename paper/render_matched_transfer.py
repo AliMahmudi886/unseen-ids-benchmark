@@ -94,5 +94,28 @@ def main():
             print(f"| {direction} | {prevalence:.0%} | {volume:.2f} | {precision_label} |")
 
 
+    print()
+    print("## Benign FPR limits for illustrative precision targets")
+    print()
+    print("Assume 1% attack prevalence and hold each destination fold's recall")
+    print("fixed. For prevalence p, recall r and a desired precision q, the")
+    print("maximum benign FPR is p * r * (1 - q) / ((1 - p) * q).")
+    print("Cells average the resulting limits across seeds. These are")
+    print("conditional requirements, with no change to the tested thresholds.")
+    print()
+    print("| Direction | Observed benign FPR | FPR limit for 10% precision | FPR limit for 25% precision | FPR limit for 50% precision |")
+    print("| --- | ---: | ---: | ---: | ---: |")
+    prevalence = 0.01
+    for direction in directions:
+        panels = [row["external"] for row in rows if row["direction"] == direction]
+        recall = mean(panel["recall"] for panel in panels)
+        observed = mean(panel["fpr"] for panel in panels)
+        limits = [
+            prevalence * recall * (1 - target) / ((1 - prevalence) * target)
+            for target in (0.10, 0.25, 0.50)
+        ]
+        print("| " + " | ".join([direction, f"{observed:.2%}", *(f"{limit:.3%}" for limit in limits)]) + " |")
+
+
 if __name__ == "__main__":
     main()
