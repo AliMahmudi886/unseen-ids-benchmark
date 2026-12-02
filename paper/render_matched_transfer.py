@@ -9,6 +9,17 @@ ROOT = Path(__file__).resolve().parents[1]
 METRICS = ("attack_prevalence", "auroc", "ap", "fpr", "recall")
 
 
+def operating_metrics(panel):
+    counts = panel["confusion"]
+    tp, fp, tn, fn = (counts[key] for key in ("tp", "fp", "tn", "fn"))
+    total = tp + fp + tn + fn
+    if total != panel["n"] or total <= 0 or min(tp, fp, tn, fn) < 0:
+        raise ValueError("confusion counts do not reconcile with test size")
+    alerts = tp + fp
+    precision = tp / alerts if alerts else None
+    return precision, 1000 * alerts / total
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs", type=Path, default=ROOT / "runs")
@@ -29,9 +40,12 @@ def main():
     print("sampling sensitivity and do not estimate independent-capture uncertainty.")
     print("AP is average precision. Prevalence is the positive-class fraction.")
     print("FPR uses benign flows as its denominator and recall uses attack flows.")
+    print("Precision uses alerted flows as its denominator. Alerts per 1,000")
+    print("uses all test flows and reflects this panel's sampled prevalence.")
+    print("Precision is unavailable if any seed produces no alerts.")
     print()
-    print("| Direction | Test panel | Prevalence | AUROC | AP | FPR | Recall |")
-    print("| --- | --- | ---: | ---: | ---: | ---: | ---: |")
+    print("| Direction | Test panel | Prevalence | AUROC | AP | FPR | Recall | Precision | Alerts per 1,000 |")
+    print("| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for direction in directions:
         runs = [row for row in rows if row["direction"] == direction]
         for panel in ("within", "external"):
@@ -39,6 +53,12 @@ def main():
             for metric in METRICS:
                 values = [run[panel][metric] for run in runs]
                 cells.append(f"{mean(values):.5f} [{min(values):.5f}, {max(values):.5f}]")
+            precision, volume = zip(*(operating_metrics(run[panel]) for run in runs))
+            cells.append(
+                "Unavailable" if None in precision
+                else f"{mean(precision):.5f} [{min(precision):.5f}, {max(precision):.5f}]"
+            )
+            cells.append(f"{mean(volume):.2f} [{min(volume):.2f}, {max(volume):.2f}]")
             print("| " + " | ".join([direction, panel, *cells]) + " |")
 
 

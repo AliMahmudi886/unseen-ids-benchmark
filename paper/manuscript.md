@@ -66,6 +66,12 @@ We removed repeated complete CSV lines within each release using 128-bit BLAKE2b
 
 The publisher describes retaining original timestamps and merging multiple capture exports into release CSVs. Neither distributed archive includes a per-flow capture or event identifier. After deduplication and exclusion of flows crossing temporal role boundaries, training and local test contained 38 shared endpoint addresses in UNSW and 889 in TON_IoT. The temporal blocks are therefore not endpoint-disjoint. Endpoint overlap is observable, while physical-device, capture and campaign independence remain unverified. Complete-line deduplication retains near-duplicates and records that differ in label. [NetFlow v3 conversion methodology](https://arxiv.org/html/2503.04404v3#S4.SS2)
 
+At the frozen source threshold, mean destination alert precision was
+20.30% for UNSW-to-TON and 1.10% for TON-to-UNSW. The sampled target
+panels produced 454 and 581 alerts per 1,000 flows, respectively. These
+rates summarize sampling seeds equally and reflect the different attack
+prevalences of the two panels. They quantify alert burden in the benchmark.
+
 ### Single-feature removal under matched transfer
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). These are retrospective sensitivity checks across the tested feature subsets. No ablation was selected for deployment from target metrics.

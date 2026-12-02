@@ -247,3 +247,10 @@
   the strict UNKNOWN table and interpreted it alongside AUROC and frozen
   threshold performance in the manuscript. Verified identical rendering
   from historical and fresh-environment outputs. All 17 tests passed.
+
+## Transfer alert precision and volume
+
+- Derived alert precision and alerts per 1,000 test flows from each
+  matched-transfer confusion matrix. Regenerated the same table from both
+  historical and fresh-environment outputs and added interpretation to the
+  manuscript. All 17 research tests passed.
