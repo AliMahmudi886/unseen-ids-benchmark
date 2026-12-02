@@ -331,3 +331,10 @@
   strict recall and benign FPR. Reported UNKNOWN-only and total alerts
   separately and documented the metric-dependent result in the manuscript.
   Identical table from historical and fresh aggregates.
+
+## False-alert load by final decision category
+
+- Derived the benign known-attack alert rate by subtracting UNKNOWN-only
+  FPR from total FPR. Added both directional comparisons and explained
+  the precedence rule and aggregate scope. The historical and fresh
+  aggregates rendered identically.

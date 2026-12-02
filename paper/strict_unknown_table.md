@@ -67,3 +67,16 @@ trade-offs and exact ties. Counts are descriptive.
 | TON-to-UNSW | dos | All alerts | 0 | 0 | 3 |
 | TON-to-UNSW | backdoor | UNKNOWN only | 0 | 0 | 3 |
 | TON-to-UNSW | backdoor | All alerts | 0 | 0 | 3 |
+
+## Benign flows routed to the known-attack alert category
+
+Final known-attack FPR equals total benign FPR minus UNKNOWN-only
+benign FPR. Each rate uses all benign destination flows.
+Cells average seeds equally. The last column is distance minus MSP.
+
+| Direction | Held out | MSP known-attack FPR | Distance known-attack FPR | Difference (pp) |
+| --- | --- | ---: | ---: | ---: |
+| UNSW-to-TON | dos | 3.05% | 1.60% | -1.45 |
+| UNSW-to-TON | backdoor | 3.13% | 1.53% | -1.60 |
+| TON-to-UNSW | dos | 54.77% | 0.03% | -54.74 |
+| TON-to-UNSW | backdoor | 52.05% | 0.03% | -52.01 |

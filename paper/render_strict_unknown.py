@@ -172,5 +172,28 @@ def main():
                 print(f"| {direction} | {family} | {label} | {distance} | {msp} | {neither} |")
 
 
+    print()
+    print("## Benign flows routed to the known-attack alert category")
+    print()
+    print("Final known-attack FPR equals total benign FPR minus UNKNOWN-only")
+    print("benign FPR. Each rate uses all benign destination flows.")
+    print("Cells average seeds equally. The last column is distance minus MSP.")
+    print()
+    print("| Direction | Held out | MSP known-attack FPR | Distance known-attack FPR | Difference (pp) |")
+    print("| --- | --- | ---: | ---: | ---: |")
+    for direction in DIRECTIONS:
+        for family in FAMILIES:
+            rates = [
+                mean(
+                    report[direction, family, seed]["benign_total_alert_fpr"]
+                    - report[direction, family, seed]["benign_unknown_fpr"]
+                    for seed in SEEDS
+                )
+                for report in (first, second)
+            ]
+            msp, distance = rates
+            print(f"| {direction} | {family} | {msp:.2%} | {distance:.2%} | {100 * (distance - msp):+.2f} |")
+
+
 if __name__ == "__main__":
     main()
