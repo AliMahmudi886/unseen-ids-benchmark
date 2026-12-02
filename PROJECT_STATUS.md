@@ -233,3 +233,10 @@
 - Verified anonymous checkout of the public GitHub repository. Replaced
   table links to ignored run artifacts with reproducible file names and
   direct relative links to the reproduction guide.
+
+## Byte-level reproduction check
+
+- Rehashed both extracted NetFlow v3 CSVs and reconciled their byte sizes
+  and SHA-256 values with the local acquisition manifests. Added a public
+  pre-fit checksum check to the reproduction guide. No data or private
+  manifests were staged. All 17 research tests passed.

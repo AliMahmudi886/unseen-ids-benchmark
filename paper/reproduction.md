@@ -19,6 +19,19 @@ $python = Join-Path $scratch 'venv/Scripts/python.exe'
 & $python -m pip install -r paper/requirements-replay.txt
 $unsw = 'PATH_TO_NF-UNSW-NB15-v3.csv'
 $ton = 'PATH_TO_NF-ToN-IoT-v3.csv'
+
+# Verify the extracted bytes before fitting any model.
+$expected = @{
+    $unsw = '4ebb97bd74412d566137d95a6fc3ffd8f374f1cf8cfe204d007848e7a668f9b5'
+    $ton = '53ec8f468a43ede9b1536fabc0390af2fa33ab4312b23ce4d864f186a4651f78'
+}
+foreach ($inputPath in $expected.Keys) {
+    $observed = (Get-FileHash -LiteralPath $inputPath -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($observed -ine $expected[$inputPath]) {
+        throw "Unexpected dataset bytes in $inputPath"
+    }
+}
+
 & $python -B scripts/matched_transfer.py $unsw $ton (Join-Path $scratch 'uq-matched-transfer.json')
 & $python -B scripts/strict_unknown_transfer.py $unsw $ton (Join-Path $scratch 'uq-strict-unknown-transfer.json')
 & $python -B scripts/strict_unknown_transfer.py $unsw $ton (Join-Path $scratch 'uq-strict-unknown-transfer-benign-distance.json') --score distance
