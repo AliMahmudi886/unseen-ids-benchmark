@@ -27,7 +27,8 @@ def load(directory, filename):
         raise ValueError(f"{filename} has missing or repeated folds")
     for row in rows:
         if not (
-            0 <= row["source_total_alert_fpr"] <= 0.01
+            0 < row["unknown_count"] < row["eligible"]
+            and 0 <= row["source_total_alert_fpr"] <= 0.01
             and abs(row["strict_unknown_recall"] - row["unknown_rejected"] / row["unknown_count"]) < 1e-12
             and row["strict_unknown_recall"] <= row["unknown_any_alert_recall"]
             and row["benign_unknown_fpr"] <= row["benign_total_alert_fpr"]
@@ -58,14 +59,23 @@ def main():
     print("Any-alert recall also counts known-attack alerts on those flows.")
     print("Both FPR columns use benign destination flows as the denominator.")
     print("AUROC and average precision are recorded novelty ranking metrics.")
+    print("UNKNOWN prevalence is the held-out family share of the eligible target")
+    print("panel. It gives the AP of a constant score on the same panel.")
     print("The ranges describe seed sensitivity within the same benchmark contexts.")
     print()
-    print("| Direction | Held out | Method | Strict recall | Any-alert recall | AUROC | AP | UNKNOWN FPR | Total FPR |")
-    print("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |")
+    print("| Direction | Held out | Method | UNKNOWN prevalence | Strict recall | Any-alert recall | AUROC | AP | UNKNOWN FPR | Total FPR |")
+    print("| --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |")
     for direction in DIRECTIONS:
         for family in FAMILIES:
             for method, report in reports.items():
-                cells = []
+                prevalence = [
+                    report[direction, family, seed]["unknown_count"]
+                    / report[direction, family, seed]["eligible"]
+                    for seed in SEEDS
+                ]
+                cells = [
+                    f"{mean(prevalence):.5f} [{min(prevalence):.5f}, {max(prevalence):.5f}]"
+                ]
                 for metric in METRICS:
                     values = [report[direction, family, seed][metric] for seed in SEEDS]
                     cells.append(f"{mean(values):.5f} [{min(values):.5f}, {max(values):.5f}]")

@@ -240,3 +240,10 @@
   and SHA-256 values with the local acquisition manifests. Added a public
   pre-fit checksum check to the reproduction guide. No data or private
   manifests were staged. All 17 research tests passed.
+
+## Prevalence context for novelty ranking
+
+- Added held-out family prevalence (the constant-score AP reference) to
+  the strict UNKNOWN table and interpreted it alongside AUROC and frozen
+  threshold performance in the manuscript. Verified identical rendering
+  from historical and fresh-environment outputs. All 17 tests passed.
