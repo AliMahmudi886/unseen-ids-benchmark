@@ -112,7 +112,13 @@ flows. The transferred model recovered 22.32% and 11.99% of attacks in
 the two directions, compared with expected recalls of 45.43% and 58.10%
 for uniform selection. The reference uses the model's observed alert
 volume for evaluation and provides an equal-volume comparison on each
-target panel.
+target panel. As an internal control, we applied the same reference to
+the chronological source test panels. Mean per-seed precision ratios
+relative to uniform selection were 9.043 for UNSW and 1.109 for TON_IoT.
+For external transfer the ratios fell below one in both directions
+(0.491 and 0.206, respectively). This contrast describes the evaluated
+panels at their frozen thresholds; their class proportions and traffic
+contexts differ.
 [Uniform selection reference](matched_transfer_table.md#uniform-alerts-at-the-same-alert-volume)
 
 ### Single-feature removal under matched transfer

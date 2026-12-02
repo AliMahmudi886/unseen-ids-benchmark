@@ -290,3 +290,10 @@
 - Compared destination threshold performance with expected uniform
   selection at the same alert count per fold. Historical and clean-replay
   aggregates rendered identically. All 17 research tests passed.
+
+## Chronological source control for uniform alerts
+
+- Extended the equal-volume uniform reference to the source test panels.
+  The compared models exceeded the reference locally and fell below it
+  on the destination panels. The comparison is descriptive and uses
+  the frozen thresholds and original panel compositions.
