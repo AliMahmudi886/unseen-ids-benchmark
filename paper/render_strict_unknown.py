@@ -149,5 +149,28 @@ def main():
             print("| " + " | ".join([direction, family, *cells]) + " |")
 
 
+    print()
+    print("## Joint recall and false-alert comparison")
+    print()
+    print("A method improves both outcomes when strict recall is higher and")
+    print("benign FPR is lower in the same seed. The other column includes")
+    print("trade-offs and exact ties. Counts are descriptive.")
+    print()
+    print("| Direction | Held out | Benign FPR definition | Distance better on both | MSP better on both | Neither better on both |")
+    print("| --- | --- | --- | ---: | ---: | ---: |")
+    for direction in DIRECTIONS:
+        for family in FAMILIES:
+            recall = paired_differences(first, second, direction, family, "strict_unknown_recall")
+            for label, metric in (
+                ("UNKNOWN only", "benign_unknown_fpr"),
+                ("All alerts", "benign_total_alert_fpr"),
+            ):
+                differences = paired_differences(first, second, direction, family, metric)
+                distance = sum(r > 0 and f < 0 for r, f in zip(recall, differences))
+                msp = sum(r < 0 and f > 0 for r, f in zip(recall, differences))
+                neither = len(SEEDS) - distance - msp
+                print(f"| {direction} | {family} | {label} | {distance} | {msp} | {neither} |")
+
+
 if __name__ == "__main__":
     main()

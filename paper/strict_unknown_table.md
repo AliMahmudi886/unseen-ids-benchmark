@@ -50,3 +50,20 @@ These descriptive ranges are not confidence intervals.
 | UNSW-to-TON | backdoor | -95.30 [-95.91, -94.93] | +0.84 [+0.47, +1.09] | -0.76 [-0.96, -0.53] |
 | TON-to-UNSW | dos | +55.58 [+53.42, +59.17] | +68.13 [+59.92, +72.56] | +13.39 [+4.54, +18.28] |
 | TON-to-UNSW | backdoor | +55.53 [+46.43, +61.16] | +72.11 [+71.92, +72.25] | +20.10 [+18.75, +21.23] |
+
+## Joint recall and false-alert comparison
+
+A method improves both outcomes when strict recall is higher and
+benign FPR is lower in the same seed. The other column includes
+trade-offs and exact ties. Counts are descriptive.
+
+| Direction | Held out | Benign FPR definition | Distance better on both | MSP better on both | Neither better on both |
+| --- | --- | --- | ---: | ---: | ---: |
+| UNSW-to-TON | dos | UNKNOWN only | 0 | 0 | 3 |
+| UNSW-to-TON | dos | All alerts | 3 | 0 | 0 |
+| UNSW-to-TON | backdoor | UNKNOWN only | 0 | 3 | 0 |
+| UNSW-to-TON | backdoor | All alerts | 0 | 0 | 3 |
+| TON-to-UNSW | dos | UNKNOWN only | 0 | 0 | 3 |
+| TON-to-UNSW | dos | All alerts | 0 | 0 | 3 |
+| TON-to-UNSW | backdoor | UNKNOWN only | 0 | 0 | 3 |
+| TON-to-UNSW | backdoor | All alerts | 0 | 0 | 3 |

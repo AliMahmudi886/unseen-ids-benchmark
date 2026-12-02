@@ -324,3 +324,10 @@
   for strict UNKNOWN recall, UNKNOWN-only benign FPR and total benign
   FPR. Verified byte-identical fresh and historical SVGs, unchanged
   table and Figure 4, and visually inspected the new rendering.
+
+## Joint explicit-recall and false-alert comparison
+
+- Classified within-seed comparisons by whether one method improved both
+  strict recall and benign FPR. Reported UNKNOWN-only and total alerts
+  separately and documented the metric-dependent result in the manuscript.
+  Identical table from historical and fresh aggregates.
