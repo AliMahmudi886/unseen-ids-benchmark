@@ -17,3 +17,19 @@ Precision is unavailable if any seed produces no alerts.
 | UNSW-to-TON | external | 0.41319 [0.41205, 0.41380] | 0.34356 [0.33771, 0.34778] | 0.33947 [0.33800, 0.34173] | 0.61708 [0.61646, 0.61782] | 0.22319 [0.21943, 0.22995] | 0.20296 [0.20063, 0.20688] | 454.33 [452.48, 458.00] |
 | TON-to-UNSW | within | 0.81087 [0.80953, 0.81283] | 0.72603 [0.72485, 0.72680] | 0.88650 [0.88593, 0.88728] | 0.05265 [0.05116, 0.05439] | 0.10968 [0.09713, 0.11769] | 0.89893 [0.89184, 0.90259] | 98.89 [88.53, 105.68] |
 | TON-to-UNSW | external | 0.05341 [0.05260, 0.05498] | 0.18124 [0.16848, 0.19783] | 0.03195 [0.03013, 0.03286] | 0.60699 [0.59233, 0.61883] | 0.11995 [0.10766, 0.12671] | 0.01102 [0.01000, 0.01177] | 580.98 [566.82, 591.77] |
+
+## Alert burden at common hypothetical prevalences
+
+For each destination fold, hold recall and benign FPR fixed at their
+observed values. Reweight attack alerts by prevalence and false alerts
+by its complement. Compute ratios per seed before averaging equally.
+These scenarios model only a change in class proportions.
+
+| Direction | Hypothetical attack prevalence | Alerts per 1,000 | Precision |
+| --- | ---: | ---: | ---: |
+| UNSW-to-TON | 1% | 613.14 | 0.36% |
+| TON-to-UNSW | 1% | 602.12 | 0.20% |
+| UNSW-to-TON | 5% | 597.39 | 1.87% |
+| TON-to-UNSW | 5% | 582.64 | 1.03% |
+| UNSW-to-TON | 10% | 577.69 | 3.86% |
+| TON-to-UNSW | 10% | 558.29 | 2.15% |

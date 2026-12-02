@@ -62,5 +62,31 @@ def main():
             print("| " + " | ".join([direction, panel, *cells]) + " |")
 
 
+    print()
+    print("## Alert burden at common hypothetical prevalences")
+    print()
+    print("For each destination fold, hold recall and benign FPR fixed at their")
+    print("observed values. Reweight attack alerts by prevalence and false alerts")
+    print("by its complement. Compute ratios per seed before averaging equally.")
+    print("These scenarios model only a change in class proportions.")
+    print()
+    print("| Direction | Hypothetical attack prevalence | Alerts per 1,000 | Precision |")
+    print("| --- | ---: | ---: | ---: |")
+    for prevalence in (0.01, 0.05, 0.10):
+        for direction in directions:
+            panels = [row["external"] for row in rows if row["direction"] == direction]
+            volumes = []
+            precisions = []
+            for panel in panels:
+                true_alert_rate = prevalence * panel["recall"]
+                false_alert_rate = (1 - prevalence) * panel["fpr"]
+                alert_rate = true_alert_rate + false_alert_rate
+                volumes.append(1000 * alert_rate)
+                if alert_rate:
+                    precisions.append(true_alert_rate / alert_rate)
+            precision = f"{mean(precisions):.2%}" if len(precisions) == len(panels) else "Unavailable"
+            print(f"| {direction} | {prevalence:.0%} | {mean(volumes):.2f} | {precision} |")
+
+
 if __name__ == "__main__":
     main()

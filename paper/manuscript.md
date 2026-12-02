@@ -80,6 +80,15 @@ at the frozen source threshold. Whiskers show the observed minimum and
 maximum total alert rate across three sampling seeds. Precision labels
 average seed-level precision. The sampled target prevalences differ.*
 
+As a prevalence sensitivity analysis, we held target recall and benign FPR
+fixed per seed and reweighted the two class proportions. At a hypothetical
+1% attack prevalence, UNSW-to-TON yielded 613.14 alerts per 1,000 flows at
+0.36% precision, and TON-to-UNSW yielded 602.12 at 0.20%. The ordering of
+total alert volume reversed relative to the sampled panels, while both
+directions retained a high alert burden. This calculation models class
+proportions alone and assumes unchanged conditional error rates.
+[Common-prevalence sensitivity table](matched_transfer_table.md#alert-burden-at-common-hypothetical-prevalences)
+
 ### Single-feature removal under matched transfer
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). These are retrospective sensitivity checks across the tested feature subsets. No ablation was selected for deployment from target metrics.

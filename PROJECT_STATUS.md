@@ -261,3 +261,11 @@
   per 1,000 flows, with precision and observed seed ranges. Embedded the
   figure in the manuscript. Visually inspected a raster preview and
   verified identical SVG bytes from the historical and fresh aggregates.
+
+## Common-prevalence alert sensitivity
+
+- Reweighted fixed target recall and benign FPR at 1%, 5% and 10%
+  hypothetical attack prevalence, summarizing seed-level ratios equally.
+  Historical and fresh aggregates rendered identically. The manuscript
+  reports the alert-volume reversal at common prevalence as descriptive
+  sensitivity. All 17 research tests passed.
