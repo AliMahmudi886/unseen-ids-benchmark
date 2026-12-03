@@ -124,3 +124,9 @@ To regenerate the within-seed difference figure with observed ranges:
 ```powershell
 py -3.11 -B paper/render_strict_unknown_figure.py --runs $scratch --paired
 ```
+
+To regenerate the false-alert category breakdown per 1,000 benign flows:
+
+```powershell
+py -3.11 -B paper/render_strict_unknown_figure.py --runs $scratch --benign-routing
+```

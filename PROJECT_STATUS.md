@@ -338,3 +338,9 @@
   FPR from total FPR. Added both directional comparisons and explained
   the precedence rule and aggregate scope. The historical and fresh
   aggregates rendered identically.
+
+## False-alert routing figure
+
+- Added Figure 6 with stacked UNKNOWN and known-attack false alerts per
+  1,000 benign destination flows. Visually inspected the preview and
+  verified identical SVG from historical and fresh aggregates.
