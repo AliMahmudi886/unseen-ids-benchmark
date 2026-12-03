@@ -344,3 +344,11 @@
 - Added Figure 6 with stacked UNKNOWN and known-attack false alerts per
   1,000 benign destination flows. Visually inspected the preview and
   verified identical SVG from historical and fresh aggregates.
+
+## Actual paired flow decisions
+
+- Reran both scores on the full local inputs and built 24 cohort
+  transition matrices across 12 paired folds. Verified every archived
+  score metric and matrix margins. Published only selected seed-averaged
+  rates and code. Per-flow classifications were kept in memory and the
+  aggregate replay JSON remained in a temporary local directory.

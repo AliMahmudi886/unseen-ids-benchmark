@@ -17,6 +17,11 @@ FAMILIES = ("dos", "backdoor")
 
 
 def run_fold(source, target, family, seed, score="msp"):
+    metrics, _, _ = evaluate_fold(source, target, family, seed, score)
+    return metrics
+
+
+def evaluate_fold(source, target, family, seed, score):
     known = next(label for label in FAMILIES if label != family)
     training = [
         (features, "benign" if label == "benign" else "known_attack")
@@ -57,7 +62,7 @@ def run_fold(source, target, family, seed, score="msp"):
     unseen = y == family
     if not unseen.any() or not benign.any():
         raise ValueError(f"target lacks held-out or benign support: {family}")
-    return {
+    metrics = {
         "seed": seed, "held_out": family, "target_known_comparator": known,
         "eligible": len(eligible), "excluded_unmapped": len(picked) - len(eligible),
         "unknown_count": int(unseen.sum()),
@@ -74,12 +79,34 @@ def run_fold(source, target, family, seed, score="msp"):
     }
 
 
+    return metrics, y, pred
+
+
+def paired_transitions(source, target, family, seed):
+    msp, labels, before = evaluate_fold(source, target, family, seed, "msp")
+    distance, paired_labels, after = evaluate_fold(source, target, family, seed, "distance")
+    if not np.array_equal(labels, paired_labels):
+        raise ValueError("paired target label order differs")
+    decisions = ("benign", "known_attack", "UNKNOWN")
+    matrices = {}
+    for cohort, mask in (("benign", labels == "benign"), ("held_out", labels == family)):
+        matrix = [
+            [int(np.count_nonzero(mask & (before == old) & (after == new))) for new in decisions]
+            for old in decisions
+        ]
+        if sum(map(sum, matrix)) != int(mask.sum()):
+            raise ValueError("transition count does not match cohort size")
+        matrices[cohort] = matrix
+    return {"msp": msp, "distance": distance, "transitions": matrices}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("unsw", type=Path)
     parser.add_argument("ton", type=Path)
     parser.add_argument("out", type=Path)
     parser.add_argument("--score", choices=("msp", "distance"), default="msp")
+    parser.add_argument("--paired-transitions", action="store_true")
     args = parser.parse_args()
     unsw, ua = load(args.unsw, ("2015-01-23", "2015-02-01"), 0.06, family_labels=True)
     print("UNSW scanned", flush=True)
@@ -87,13 +114,15 @@ def main():
     if (ua["rows"], ta["rows"]) != (2_365_424, 27_520_260):
         raise ValueError("unexpected full asset row count")
     results = [
-        {"direction": direction, **run_fold(source[seed], target[seed], family, seed, args.score)}
+        {"direction": direction, **(paired_transitions(source[seed], target[seed], family, seed)
+                                    if args.paired_transitions else
+                                    run_fold(source[seed], target[seed], family, seed, args.score))}
         for direction, source, target in (("UNSW-to-TON", unsw, ton), ("TON-to-UNSW", ton, unsw))
         for family in FAMILIES
         for seed in SEEDS
     ]
     args.out.write_text(json.dumps({"scope": "shared publisher labels; temporal exploratory pilot",
-                                    "novelty_score": args.score,
+                                    "novelty_score": "paired" if args.paired_transitions else args.score,
                                     "audit": {"UNSW": ua, "TON": ta},
                                     "results": results}, indent=2) + "\n")
 

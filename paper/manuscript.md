@@ -193,8 +193,7 @@ known-attack category. In TON-to-UNSW, this rate fell from 54.77% to 0.03%
 for DoS and from 52.05% to 0.03% for Backdoor under the distance score.
 At the same time, UNKNOWN-only benign FPR rose by 68.13 and 72.11
 percentage points, respectively. These aggregate changes quantify a
-redistribution of alert load between categories. Identifying which flows
-changed categories would require paired per-flow decisions.
+redistribution of alert load between categories. A paired replay resolves which decisions changed within each sampled panel.
 [Known-attack false-alert rates](strict_unknown_table.md#benign-flows-routed-to-the-known-attack-alert-category)
 
 ![Stacked bars separating false UNKNOWN and known-attack alerts per 1,000 benign destination flows for both scores, families and directions.](figures/strict_unknown_benign_routing.svg)
@@ -203,6 +202,20 @@ changed categories would require paired per-flow decisions.
 destination flows. Bar segments average seed-level rates and sum to total
 benign FPR on this scale. Labels show rounded totals. Each panel refers
 to the corresponding held-out family experiment.*
+
+### Paired decisions on the same destination flows
+
+We reran both scores on the same ordered destination samples and
+aggregated the paired outcomes separately for benign and held-out flows.
+All 24 score records matched the archived metrics within the replay
+tolerance, and decision-matrix margins matched the archived alert rates.
+In TON-to-UNSW, 54.74% of benign DoS-panel flows and 52.01% of benign
+Backdoor-panel flows moved from known-attack alert to UNKNOWN. In
+addition, 18.77% and 21.15%, respectively, moved from no alert to an
+alert. For the held-out Backdoor cohort in UNSW-to-TON, 95.45% moved
+from UNKNOWN to known-attack alert. These are averages of seed-level
+rates using the entire named cohort as the denominator.
+[Paired decision transition table](strict_unknown_transitions.md)
 
 ### Same-host replay checks
 

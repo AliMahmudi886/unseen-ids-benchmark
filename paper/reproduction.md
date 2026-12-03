@@ -130,3 +130,17 @@ To regenerate the false-alert category breakdown per 1,000 benign flows:
 ```powershell
 py -3.11 -B paper/render_strict_unknown_figure.py --runs $scratch --benign-routing
 ```
+
+## Paired decision transitions
+
+Re-run both novelty scores on each ordered target sample and aggregate
+the decision changes immediately. The local JSON contains matrices and
+metrics only. Each matrix orders both axes as benign, known attack and
+UNKNOWN. Rows are MSP outcomes and columns are benign-distance outcomes.
+Run the two regular strict UNKNOWN commands first so that the renderer
+can verify both sets of margins and the replayed metrics.
+
+```powershell
+& $python -B scripts/strict_unknown_transfer.py $unsw $ton (Join-Path $scratch 'uq-strict-unknown-paired.json') --paired-transitions
+& $python -B paper/render_strict_unknown_transitions.py (Join-Path $scratch 'uq-strict-unknown-paired.json') --runs $scratch
+```

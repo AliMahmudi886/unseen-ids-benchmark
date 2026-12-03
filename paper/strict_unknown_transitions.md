@@ -1,0 +1,17 @@
+# Paired decision transitions
+
+Both scores are evaluated on identically ordered destination samples.
+Rates use the entire named cohort within each seed and then average
+the three seed-level rates. The columns show selected transitions,
+with MSP as the starting decision and distance as the final decision.
+
+| Direction | Held out | Cohort | Known attack to UNKNOWN | UNKNOWN to known attack | No alert to any alert | Any alert to no alert |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| UNSW-to-TON | dos | benign | 3.04% | 1.59% | 0.61% | 1.47% |
+| UNSW-to-TON | dos | held_out | 33.93% | 0.50% | 0.07% | 0.22% |
+| UNSW-to-TON | backdoor | benign | 3.09% | 1.48% | 0.61% | 1.37% |
+| UNSW-to-TON | backdoor | held_out | 0.00% | 95.45% | 0.15% | 0.00% |
+| TON-to-UNSW | dos | benign | 54.74% | 0.00% | 18.77% | 5.38% |
+| TON-to-UNSW | dos | held_out | 17.21% | 0.00% | 41.55% | 3.17% |
+| TON-to-UNSW | backdoor | benign | 52.01% | 0.00% | 21.15% | 1.05% |
+| TON-to-UNSW | backdoor | held_out | 10.01% | 0.00% | 46.42% | 0.89% |

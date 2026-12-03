@@ -1,0 +1,84 @@
+"""Validate paired decision matrices and render aggregate transition rates."""
+
+import argparse
+import json
+from math import isclose
+from pathlib import Path
+from statistics import mean
+
+from render_strict_unknown import DIRECTIONS, FAMILIES, ROOT, SEEDS, load_paired
+
+
+def verify_matrix(matrix, cohort, msp, distance):
+    if len(matrix) != 3 or any(
+        len(row) != 3 or any(type(value) is not int or value < 0 for value in row)
+        for row in matrix
+    ):
+        raise ValueError("expected a 3 by 3 matrix of counts")
+    row_counts = list(map(sum, matrix))
+    column_counts = list(map(sum, zip(*matrix)))
+    total = sum(row_counts)
+    if total <= 0 or (cohort == "held_out" and total != msp["unknown_count"]):
+        raise ValueError("invalid cohort size")
+    for counts, reference in ((row_counts, msp), (column_counts, distance)):
+        metrics = (
+            ("benign_unknown_fpr", "benign_total_alert_fpr") if cohort == "benign"
+            else ("strict_unknown_recall", "unknown_any_alert_recall")
+        )
+        rates = counts[2] / total, (counts[1] + counts[2]) / total
+        if not all(isclose(rate, reference[key], abs_tol=1e-12, rel_tol=0)
+                   for rate, key in zip(rates, metrics)):
+            raise ValueError("matrix margins disagree with reference metrics")
+    return total
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paired", type=Path)
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    args = parser.parse_args()
+    msp, distance = load_paired(args.runs).values()
+    rows = json.loads(args.paired.read_text(encoding="utf-8"))["results"]
+    keyed = {(row["direction"], row["msp"]["held_out"], row["msp"]["seed"]): row for row in rows}
+    if len(rows) != len(msp) or keyed.keys() != msp.keys():
+        raise ValueError("missing or repeated paired folds")
+    for key, row in keyed.items():
+        for method, archive in (("msp", msp), ("distance", distance)):
+            reference = archive[key]
+            for field in reference.keys() - {"direction"}:
+                expected, observed = reference[field], row[method][field]
+                matches = (
+                    isclose(expected, observed, abs_tol=1e-12, rel_tol=0)
+                    if isinstance(expected, float) else expected == observed
+                )
+                if not matches:
+                    raise ValueError(f"{key} {method} differs in {field}")
+        for cohort in ("benign", "held_out"):
+            verify_matrix(row["transitions"][cohort], cohort, msp[key], distance[key])
+
+    print("# Paired decision transitions")
+    print()
+    print("Both scores are evaluated on identically ordered destination samples.")
+    print("Rates use the entire named cohort within each seed and then average")
+    print("the three seed-level rates. The columns show selected transitions,")
+    print("with MSP as the starting decision and distance as the final decision.")
+    print()
+    print("| Direction | Held out | Cohort | Known attack to UNKNOWN | UNKNOWN to known attack | No alert to any alert | Any alert to no alert |")
+    print("| --- | --- | --- | ---: | ---: | ---: | ---: |")
+    for direction in DIRECTIONS:
+        for family in FAMILIES:
+            for cohort in ("benign", "held_out"):
+                rates = []
+                for seed in SEEDS:
+                    matrix = keyed[direction, family, seed]["transitions"][cohort]
+                    total = sum(map(sum, matrix))
+                    rates.append([
+                        matrix[1][2] / total, matrix[2][1] / total,
+                        sum(matrix[0][1:]) / total, (matrix[1][0] + matrix[2][0]) / total,
+                    ])
+                cells = [f"{mean(values):.2%}" for values in zip(*rates)]
+                print("| " + " | ".join([direction, family, cohort, *cells]) + " |")
+
+
+if __name__ == "__main__":
+    main()
