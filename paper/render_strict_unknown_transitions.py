@@ -111,5 +111,34 @@ def main():
                 print("| " + " | ".join([direction, family, cohort, *cells]) + " |")
 
 
+    print()
+    print("## Agreement and union of fixed decisions")
+    print()
+    print("Agreement requires both methods to alert and both to label UNKNOWN")
+    print("for a strict UNKNOWN decision. Union requires either method for")
+    print("each outcome. Rates average seeds equally. No thresholds are refit.")
+    print()
+    print("| Direction | Held out | Rule | Strict UNKNOWN recall | Total benign FPR |")
+    print("| --- | --- | --- | ---: | ---: |")
+    for direction in DIRECTIONS:
+        for family in FAMILIES:
+            for label, combine in (("Agreement", all), ("Union", any)):
+                recalls = []
+                false_alerts = []
+                for seed in SEEDS:
+                    transitions = keyed[direction, family, seed]["transitions"]
+                    held_out = transitions["held_out"]
+                    benign = transitions["benign"]
+                    recalls.append(sum(
+                        held_out[old][new] for old in range(3) for new in range(3)
+                        if combine((old == 2, new == 2))
+                    ) / sum(map(sum, held_out)))
+                    false_alerts.append(sum(
+                        benign[old][new] for old in range(3) for new in range(3)
+                        if combine((old != 0, new != 0))
+                    ) / sum(map(sum, benign)))
+                print(f"| {direction} | {family} | {label} | {mean(recalls):.2%} | {mean(false_alerts):.2%} |")
+
+
 if __name__ == "__main__":
     main()

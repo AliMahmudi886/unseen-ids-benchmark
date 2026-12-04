@@ -32,3 +32,20 @@ cohort into four categories. Rates average the three seeds equally.
 | TON-to-UNSW | dos | held_out | 34.70% | 58.75% | 3.17% | 3.37% |
 | TON-to-UNSW | backdoor | benign | 52.54% | 1.05% | 21.15% | 25.26% |
 | TON-to-UNSW | backdoor | held_out | 31.94% | 56.43% | 0.89% | 10.74% |
+
+## Agreement and union of fixed decisions
+
+Agreement requires both methods to alert and both to label UNKNOWN
+for a strict UNKNOWN decision. Union requires either method for
+each outcome. Rates average seeds equally. No thresholds are refit.
+
+| Direction | Held out | Rule | Strict UNKNOWN recall | Total benign FPR |
+| --- | --- | --- | ---: | ---: |
+| UNSW-to-TON | dos | Agreement | 0.29% | 60.40% |
+| UNSW-to-TON | dos | Union | 35.01% | 62.48% |
+| UNSW-to-TON | backdoor | Agreement | 0.00% | 60.32% |
+| UNSW-to-TON | backdoor | Union | 95.60% | 62.30% |
+| TON-to-UNSW | dos | Agreement | 3.37% | 55.20% |
+| TON-to-UNSW | dos | Union | 65.30% | 79.35% |
+| TON-to-UNSW | backdoor | Agreement | 10.74% | 52.54% |
+| TON-to-UNSW | backdoor | Union | 68.06% | 74.74% |

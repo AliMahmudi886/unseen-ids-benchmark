@@ -366,3 +366,10 @@
   to each score and joint successes. Added the source of each rate and
   the failure definitions to the paper table. Validated the rendering
   against historical and fresh score references.
+
+## Fixed decision combination
+
+- Evaluated agreement and union rules directly from paired matrices.
+  Reported strict UNKNOWN recall and total benign false-positive rate
+  for both families and directions without refitting thresholds.
+  Historical and fresh score references yielded identical tables.
