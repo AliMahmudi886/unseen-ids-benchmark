@@ -132,6 +132,13 @@ The horizontal axis is logarithmic. Each reference uses its own test panel.*
 
 For each direction and seed, we refitted and recalibrated five leave-one-feature-out models using the same rows as the full-feature baseline. All 30 ablations and six baseline reruns yielded external AUROC below 0.5. Removing duration in TON-to-UNSW improved mean AUROC from 0.18124 to 0.29422 and reduced mean benign FPR from 60.70% to 47.26%. In UNSW-to-TON, the same removal reduced AUROC from 0.34356 to 0.28442 while increasing recall at the calibrated threshold from 22.32% to 45.30% at 59.10% benign FPR. Removing OUT_BYTES yielded the highest observed ablation mean AUROC in UNSW-to-TON (0.37340). Across all three paired UNSW-to-TON seeds, removing OUT_BYTES improved AUROC by 2.60 to 3.47 percentage points and lowered benign FPR by 2.50 to 7.70 points. In the reverse direction, removing OUT_BYTES raised benign FPR by 9.11 to 11.90 points. These retrospective sensitivity checks characterize the tested feature subsets. [Full paired ablation results](transfer_ablation_table.md) No ablation was selected for deployment from target metrics.
 
+In each direction, one feature removal improved both destination AUROC
+and benign FPR in all three seeds. These removals were OUT_BYTES for
+UNSW-to-TON and flow duration for TON-to-UNSW. The six full-feature
+reruns reproduced the original destination metrics exactly, with a
+maximum absolute threshold difference of 5.21 × 10⁻¹³. This verification
+covers the archived destination outputs.
+
 ### Exploratory strict unknown-family transfer
 
 We withheld DoS or Backdoor by shared publisher label and trained a logistic model on benign flows and the remaining source attacks pooled. The target panel retained benign traffic and the two shared labels; other target labels were excluded from this analysis. The known-attack alert gate used a nominal 0.5% benign source budget. Maximum-softmax uncertainty supplied an explicit UNKNOWN decision and used the residual budget up to 1% total benign source alerts. Thresholds used only the separate benign source time block.

@@ -51,14 +51,19 @@ def main():
     print("differences in percentage points. Differences are removal minus")
     print("full-feature baseline on the destination panel.")
     print()
-    print("| Direction | Removed feature | AUROC difference | AP difference | Recall difference | Benign FPR difference |")
-    print("| --- | --- | ---: | ---: | ---: | ---: |")
+    print("Joint improvements count seeds with higher AUROC and lower benign FPR.")
+    print("| Direction | Removed feature | AUROC difference | AP difference | Recall difference | Benign FPR difference | Joint improvements |")
+    print("| --- | --- | ---: | ---: | ---: | ---: | ---: |")
     for direction, feature, differences in paired_deltas(args.runs):
         cells = [
             f"{mean(values):+.2f} [{min(values):+.2f}, {max(values):+.2f}]"
             for values in differences.values()
         ]
-        print("| " + " | ".join([direction, feature, *cells]) + " |")
+        improved = sum(
+            auroc > 0 and fpr < 0
+            for auroc, fpr in zip(differences["auroc"], differences["fpr"], strict=True)
+        )
+        print("| " + " | ".join([direction, feature, *cells, f"{improved}/3"]) + " |")
 
 
 if __name__ == "__main__":

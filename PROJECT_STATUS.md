@@ -399,3 +399,9 @@
 - Added Figure 9 for paired AUROC and benign false-positive-rate changes.
   The figure and table share one calculation. The table regenerated
   exactly and repeated SVG generation produced identical bytes.
+
+## Joint improvement across feature-removal seeds
+
+- Counted paired seeds with higher destination AUROC and lower benign FPR.
+  Verified exact destination outputs and threshold agreement within 1e-12
+  for the six archived full-feature reruns against the matched benchmark.
