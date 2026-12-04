@@ -257,7 +257,32 @@ held-out family flows.*
 We reran the UNSW temporal logistic pilot with exact-row deduplication and source calibration on Python 3.12.0, using the observed package versions recorded in [the replay requirements](requirements-replay.txt). Nine saved result fields matched the reference, including sample sizes and confusion counts, AUROC, average precision, Brier score, ECE and the source calibration result. Floating-point comparisons used an absolute tolerance of 10^-12 for scalar metrics. The replay used the original local release and an isolated output directory. We also reran matched binary transfer from the full local CSVs in both directions for all three seeds. The six records matched the frozen audit counts, confusion matrices and metrics at the same tolerance. The rerun emitted an additional null omitted-feature field for each full-feature baseline. We reran both strict UNKNOWN scores from the full local CSVs. All 24 records reproduced their audit counts, thresholds and metrics at the same tolerance. The MSP rerun added the novelty score name, which was implicit in its reference file. Rendering the fresh aggregates reproduced the strict UNKNOWN table exactly. The transfer checks used the existing host environment. We separately installed the pinned wheels in a new Python 3.12.0 virtual environment on the same host, verified dependency consistency, and replayed the deduplicated UNSW temporal pilot. All 22 shared substantive fields matched at the same tolerance. The current script uses a general scope label and records the source separately. In that fresh environment we also reran all six binary transfer and all 24 strict UNKNOWN records. They matched the frozen aggregates at the same tolerance after the metadata differences described above were accounted for, and both Markdown tables matched exactly. Independent replication and capture-group validation remain outstanding. See the [transfer reproduction procedure](reproduction.md).
 
 ## Discussion
-Interpret the paired changes in benign alert FPR and unknown recall alongside pooled conservative controls. A worst-group threshold is mechanically more conservative on fixed scores. The magnitude and the recall cost require data.
+The frozen source thresholds produced substantially more benign alerts
+on the destination releases than the source calibration budget allowed.
+At the observed alert counts, the transferred classifiers also recovered
+fewer attacks than expected from uniform selection on each destination
+panel. The paired open-set analysis shows that switching novelty scores
+changes both the number of alerts and their assignment to UNKNOWN or
+known attack. Agreement between scores retained a high shared benign
+alert rate in all four direction-family comparisons.
+
+The planned worst-group threshold is at least as conservative as its
+individual group constraints on fixed scores. Measuring its effect
+relative to pooled conservative controls requires eligible independent
+capture groups. Table entries and seed ranges in this study describe
+performance on the available benchmark panels.
+
+### Research question coverage
+
+| Question | Results available | Open evaluation |
+| --- | --- | --- |
+| RQ1. Unseen-family detection | [Temporal family holdouts](#all-nine-temporal-family-holdouts) and explicit UNKNOWN outcomes for two publisher labels | Deep-model and independent capture-group comparisons |
+| RQ2. Cross-dataset shift | [Matched transfer](matched_transfer_table.md) in both directions | External replication and additional environments |
+| RQ3. Open-set and anomaly scoring | [MSP and benign distance](strict_unknown_table.md) at frozen source thresholds | Broader anomaly baselines and confirmatory evaluation |
+| RQ4. Explanation reliability | Feature-removal sensitivity under transfer | Direct evaluation of explanation stability and faithfulness |
+| RQ5. Confidence calibration | [Temporal Brier and ECE](#sensitivity-to-row-sampling) and source alert threshold transfer | Probability reliability under cross-dataset shift |
+| RQ6. Operational trade-offs | [Alert volume and precision](matched_transfer_table.md) across the studied panels | Comparative latency, resource use and analyst workload |
+| RQ7. Decision combinations | [Agreement and union of frozen decisions](strict_unknown_transitions.md#agreement-and-union-of-fixed-decisions) | Trained hybrid comparisons on independent groups |
 
 ## Threats to Validity
 Collection practice, grouping, ground-truth rules, overlapping traffic and exporter differences can affect the estimates. Restrict conclusions to independently audited folds and avoid treating seeds as independent replications.
@@ -266,7 +291,14 @@ Collection practice, grouping, ground-truth rules, overlapping traffic and expor
 Held-out benchmark attack families are a retrospective proxy for novelty. Group-wise source constraints provide no general guarantee for target populations.
 
 ## Conclusion
-The protocol defines a falsifiable comparison under joint dataset and family shift. Empirical conclusions await eligible data and evaluation.
+In both transfer directions, a source-calibrated 1% benign alert budget
+was followed by a destination benign false-alert rate above 60% in the
+matched binary experiments. Under joint domain and held-out family shift,
+explicit UNKNOWN recall depended on the scoring rule, family and direction.
+The paired results show how much of the alert burden the two scores share
+and how changing the score redistributes alerts. The primary comparison
+of pooled and worst-group calibration remains open pending capture
+provenance and independent group support.
 
 ## References
 See [BibTeX](references.bib) and the [structured review](../docs/literature_review.md).

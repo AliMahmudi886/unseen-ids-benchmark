@@ -38,6 +38,7 @@ The primary group-aware calibration hypothesis remains untested.
 
 - [Binary transfer results](paper/matched_transfer_table.md)
 - [Strict UNKNOWN results](paper/strict_unknown_table.md)
+- [Research question coverage](paper/manuscript.md#research-question-coverage)
 - [Reproduction and remaining validation](paper/reproduction.md)
 
 ## SENTINELAI local desktop pilot

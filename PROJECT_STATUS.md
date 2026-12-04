@@ -380,3 +380,9 @@
   on strict UNKNOWN recall and total benign FPR. Verified matching
   SVGs across archived and clean-replay references and inspected the
   rendered preview. Published the figure, renderer and documentation.
+
+## Manuscript evidence coverage
+
+- Updated the discussion and conclusion to reflect the reproduced transfer
+  and paired-decision results. Added an evidence map for RQ1 through RQ7
+  with remaining evaluations and linked it from the README.
