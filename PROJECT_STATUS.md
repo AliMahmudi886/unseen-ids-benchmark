@@ -405,3 +405,11 @@
 - Counted paired seeds with higher destination AUROC and lower benign FPR.
   Verified exact destination outputs and threshold agreement within 1e-12
   for the six archived full-feature reruns against the matched benchmark.
+
+## Full feature-ablation replay
+
+- Reran all 30 feature-removal folds and six full-feature runs from both
+  complete local CSVs with scripts/matched_transfer.py --ablate-one.
+  The recursive reference comparison found zero differences and zero
+  maximum absolute floating-point delta. The Markdown table and SVG
+  matched the published versions. All 17 repository tests passed.

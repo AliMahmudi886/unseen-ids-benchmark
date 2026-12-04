@@ -174,3 +174,12 @@ Matplotlib 3.10.0.
 ```powershell
 py -3.11 -B paper/render_transfer_ablation_figure.py --runs $scratch
 ```
+
+### Ablation replay result
+
+The complete local releases were replayed on the same host with Python
+3.12.0, NumPy 2.5.5, SciPy 1.18.1 and scikit-learn 1.7.2. All 36-run
+aggregate fields matched the reference, with zero observed absolute
+floating-point difference. The renderer reproduced the published table
+line for line. Python 3.11 and Matplotlib 3.10.0 reproduced the published
+SVG byte for byte. The replay output was written to a temporary directory.
