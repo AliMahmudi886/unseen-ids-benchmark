@@ -151,3 +151,9 @@ aggregate above. Use Python 3.11 and Matplotlib 3.10.0.
 ```powershell
 py -3.11 -B paper/render_strict_unknown_transition_figure.py (Join-Path $scratch 'uq-strict-unknown-paired.json') --runs $scratch
 ```
+
+Generate the operating-point comparison from the same paired aggregate.
+
+```powershell
+py -3.11 -B paper/render_strict_unknown_transition_figure.py (Join-Path $scratch 'uq-strict-unknown-paired.json') --runs $scratch --combinations
+```

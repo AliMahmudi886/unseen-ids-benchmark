@@ -373,3 +373,10 @@
   Reported strict UNKNOWN recall and total benign false-positive rate
   for both families and directions without refitting thresholds.
   Historical and fresh score references yielded identical tables.
+
+## Fixed decision combination figure
+
+- Added Figure 8 comparing MSP, benign distance, agreement and union
+  on strict UNKNOWN recall and total benign FPR. Verified matching
+  SVGs across archived and clean-replay references and inspected the
+  rendered preview. Published the figure, renderer and documentation.

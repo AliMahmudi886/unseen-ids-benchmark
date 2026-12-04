@@ -54,6 +54,24 @@ def load_verified_transitions(paired, runs):
     return keyed
 
 
+def combination_rates(keyed, direction, family, combine):
+    recalls = []
+    false_alerts = []
+    for seed in SEEDS:
+        transitions = keyed[direction, family, seed]["transitions"]
+        held_out = transitions["held_out"]
+        benign = transitions["benign"]
+        recalls.append(sum(
+            held_out[old][new] for old in range(3) for new in range(3)
+            if combine((old == 2, new == 2))
+        ) / sum(map(sum, held_out)))
+        false_alerts.append(sum(
+            benign[old][new] for old in range(3) for new in range(3)
+            if combine((old != 0, new != 0))
+        ) / sum(map(sum, benign)))
+    return mean(recalls), mean(false_alerts)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("paired", type=Path)
@@ -123,21 +141,8 @@ def main():
     for direction in DIRECTIONS:
         for family in FAMILIES:
             for label, combine in (("Agreement", all), ("Union", any)):
-                recalls = []
-                false_alerts = []
-                for seed in SEEDS:
-                    transitions = keyed[direction, family, seed]["transitions"]
-                    held_out = transitions["held_out"]
-                    benign = transitions["benign"]
-                    recalls.append(sum(
-                        held_out[old][new] for old in range(3) for new in range(3)
-                        if combine((old == 2, new == 2))
-                    ) / sum(map(sum, held_out)))
-                    false_alerts.append(sum(
-                        benign[old][new] for old in range(3) for new in range(3)
-                        if combine((old != 0, new != 0))
-                    ) / sum(map(sum, benign)))
-                print(f"| {direction} | {family} | {label} | {mean(recalls):.2%} | {mean(false_alerts):.2%} |")
+                recall, false_alert = combination_rates(keyed, direction, family, combine)
+                print(f"| {direction} | {family} | {label} | {recall:.2%} | {false_alert:.2%} |")
 
 
 if __name__ == "__main__":
