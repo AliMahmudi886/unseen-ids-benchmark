@@ -85,5 +85,31 @@ def main():
                 print("| " + " | ".join([direction, family, cohort, *cells]) + " |")
 
 
+    print()
+    print("## Shared and method-specific failures")
+    print()
+    print("For benign flows, failure is any alert. For held-out family flows,")
+    print("failure is any outcome other than UNKNOWN. Each row partitions its")
+    print("cohort into four categories. Rates average the three seeds equally.")
+    print()
+    print("| Direction | Held out | Cohort | Both fail | MSP only fails | Distance only fails | Neither fails |")
+    print("| --- | --- | --- | ---: | ---: | ---: | ---: |")
+    for direction in DIRECTIONS:
+        for family in FAMILIES:
+            for cohort, failing in (("benign", {1, 2}), ("held_out", {0, 1})):
+                rates = []
+                for seed in SEEDS:
+                    matrix = keyed[direction, family, seed]["transitions"][cohort]
+                    counts = [0, 0, 0, 0]
+                    for old, row in enumerate(matrix):
+                        for new, count in enumerate(row):
+                            category = (old not in failing) * 2 + (new not in failing)
+                            counts[category] += count
+                    total = sum(counts)
+                    rates.append([count / total for count in counts])
+                cells = [f"{mean(values):.2%}" for values in zip(*rates)]
+                print("| " + " | ".join([direction, family, cohort, *cells]) + " |")
+
+
 if __name__ == "__main__":
     main()

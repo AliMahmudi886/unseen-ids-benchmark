@@ -359,3 +359,10 @@
   both families and both cohorts. Shared the archived-metric and
   matrix-margin checks with the table renderer. The prior table
   regenerated exactly and the figure preview was inspected.
+
+## Shared and method-specific failures
+
+- Partitioned each paired cohort into shared failures, failures unique
+  to each score and joint successes. Added the source of each rate and
+  the failure definitions to the paper table. Validated the rendering
+  against historical and fresh score references.

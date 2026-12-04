@@ -15,3 +15,20 @@ with MSP as the starting decision and distance as the final decision.
 | TON-to-UNSW | dos | held_out | 17.21% | 0.00% | 41.55% | 3.17% |
 | TON-to-UNSW | backdoor | benign | 52.01% | 0.00% | 21.15% | 1.05% |
 | TON-to-UNSW | backdoor | held_out | 10.01% | 0.00% | 46.42% | 0.89% |
+
+## Shared and method-specific failures
+
+For benign flows, failure is any alert. For held-out family flows,
+failure is any outcome other than UNKNOWN. Each row partitions its
+cohort into four categories. Rates average the three seeds equally.
+
+| Direction | Held out | Cohort | Both fail | MSP only fails | Distance only fails | Neither fails |
+| --- | --- | --- | ---: | ---: | ---: | ---: |
+| UNSW-to-TON | dos | benign | 60.40% | 1.47% | 0.61% | 37.52% |
+| UNSW-to-TON | dos | held_out | 64.99% | 34.00% | 0.72% | 0.29% |
+| UNSW-to-TON | backdoor | benign | 60.32% | 1.37% | 0.61% | 37.70% |
+| UNSW-to-TON | backdoor | held_out | 4.40% | 0.15% | 95.45% | 0.00% |
+| TON-to-UNSW | dos | benign | 55.20% | 5.38% | 18.77% | 20.65% |
+| TON-to-UNSW | dos | held_out | 34.70% | 58.75% | 3.17% | 3.37% |
+| TON-to-UNSW | backdoor | benign | 52.54% | 1.05% | 21.15% | 25.26% |
+| TON-to-UNSW | backdoor | held_out | 31.94% | 56.43% | 0.89% | 10.74% |
