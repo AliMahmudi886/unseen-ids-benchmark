@@ -252,6 +252,16 @@ destination samples. The horizontal axis measures alerts among benign
 flows and the vertical axis measures explicit UNKNOWN decisions among
 held-out family flows.*
 
+### Feature-removal sensitivity across directions
+
+![Paired changes in destination AUROC and benign false-positive rate after removing each feature.](figures/transfer_ablation.svg)
+
+*Figure 9. Destination changes after removing one feature and refitting
+and recalibrating on source data. Points show the mean difference
+relative to the full-feature model. Whiskers show the observed minimum
+and maximum over three paired seeds. Both panels report percentage
+points, with zero indicating parity with the full-feature model.*
+
 ### Same-host replay checks
 
 We reran the UNSW temporal logistic pilot with exact-row deduplication and source calibration on Python 3.12.0, using the observed package versions recorded in [the replay requirements](requirements-replay.txt). Nine saved result fields matched the reference, including sample sizes and confusion counts, AUROC, average precision, Brier score, ECE and the source calibration result. Floating-point comparisons used an absolute tolerance of 10^-12 for scalar metrics. The replay used the original local release and an isolated output directory. We also reran matched binary transfer from the full local CSVs in both directions for all three seeds. The six records matched the frozen audit counts, confusion matrices and metrics at the same tolerance. The rerun emitted an additional null omitted-feature field for each full-feature baseline. We reran both strict UNKNOWN scores from the full local CSVs. All 24 records reproduced their audit counts, thresholds and metrics at the same tolerance. The MSP rerun added the novelty score name, which was implicit in its reference file. Rendering the fresh aggregates reproduced the strict UNKNOWN table exactly. The transfer checks used the existing host environment. We separately installed the pinned wheels in a new Python 3.12.0 virtual environment on the same host, verified dependency consistency, and replayed the deduplicated UNSW temporal pilot. All 22 shared substantive fields matched at the same tolerance. The current script uses a general scope label and records the source separately. In that fresh environment we also reran all six binary transfer and all 24 strict UNKNOWN records. They matched the frozen aggregates at the same tolerance after the metadata differences described above were accounted for, and both Markdown tables matched exactly. Independent replication and capture-group validation remain outstanding. See the [transfer reproduction procedure](reproduction.md).

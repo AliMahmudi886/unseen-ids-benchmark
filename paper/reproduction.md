@@ -167,3 +167,10 @@ render paired differences using the full-feature reruns in that output.
 & $python -B scripts/matched_transfer.py $unsw $ton (Join-Path $scratch 'uq-matched-transfer-ablation.json') --ablate-one
 & $python -B paper/render_transfer_ablation.py --runs $scratch
 ```
+
+Render Figure 9 from the same ablation aggregate using Python 3.11 and
+Matplotlib 3.10.0.
+
+```powershell
+py -3.11 -B paper/render_transfer_ablation_figure.py --runs $scratch
+```

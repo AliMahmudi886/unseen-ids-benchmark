@@ -8,11 +8,8 @@ from statistics import mean
 from render_matched_transfer import ROOT, operating_metrics
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
-    args = parser.parse_args()
-    source = args.runs / "uq-matched-transfer-ablation.json"
+def paired_deltas(runs):
+    source = runs / "uq-matched-transfer-ablation.json"
     records = json.loads(source.read_text(encoding="utf-8"))["results"]
     directions = ("UNSW-to-TON", "TON-to-UNSW")
     seeds = (17, 31, 73)
@@ -28,15 +25,6 @@ def main():
     }
     if len(records) != len(expected) or panels.keys() != expected:
         raise ValueError("unexpected ablation folds")
-    print("# Paired single-feature removal")
-    print()
-    print("Source aggregate: `runs/uq-matched-transfer-ablation.json`.")
-    print("Each cell is mean [minimum, maximum] across three within-seed")
-    print("differences in percentage points. Differences are removal minus")
-    print("full-feature baseline on the destination panel.")
-    print()
-    print("| Direction | Removed feature | AUROC difference | AP difference | Recall difference | Benign FPR difference |")
-    print("| --- | --- | ---: | ---: | ---: | ---: |")
     for direction in directions:
         for feature in features:
             differences = {metric: [] for metric in metrics}
@@ -49,11 +37,28 @@ def main():
                     raise ValueError(f"unmatched destination support for {direction}, {seed}, {feature}")
                 for metric in metrics:
                     differences[metric].append(100 * (reduced[metric] - full[metric]))
-            cells = [
-                f"{mean(values):+.2f} [{min(values):+.2f}, {max(values):+.2f}]"
-                for values in differences.values()
-            ]
-            print("| " + " | ".join([direction, feature, *cells]) + " |")
+            yield direction, feature, differences
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    args = parser.parse_args()
+    print("# Paired single-feature removal")
+    print()
+    print("Source aggregate: `runs/uq-matched-transfer-ablation.json`.")
+    print("Each cell is mean [minimum, maximum] across three within-seed")
+    print("differences in percentage points. Differences are removal minus")
+    print("full-feature baseline on the destination panel.")
+    print()
+    print("| Direction | Removed feature | AUROC difference | AP difference | Recall difference | Benign FPR difference |")
+    print("| --- | --- | ---: | ---: | ---: | ---: |")
+    for direction, feature, differences in paired_deltas(args.runs):
+        cells = [
+            f"{mean(values):+.2f} [{min(values):+.2f}, {max(values):+.2f}]"
+            for values in differences.values()
+        ]
+        print("| " + " | ".join([direction, feature, *cells]) + " |")
 
 
 if __name__ == "__main__":

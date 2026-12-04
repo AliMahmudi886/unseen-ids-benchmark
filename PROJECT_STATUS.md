@@ -393,3 +393,9 @@
   30 saved ablations and six baseline reruns. Validated fold coverage
   and test support. Added the cross-direction OUT_BYTES sensitivity
   and linked the table and generation commands.
+
+## Feature-removal figure
+
+- Added Figure 9 for paired AUROC and benign false-positive-rate changes.
+  The figure and table share one calculation. The table regenerated
+  exactly and repeated SVG generation produced identical bytes.
