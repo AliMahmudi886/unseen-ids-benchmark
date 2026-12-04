@@ -157,3 +157,13 @@ Generate the operating-point comparison from the same paired aggregate.
 ```powershell
 py -3.11 -B paper/render_strict_unknown_transition_figure.py (Join-Path $scratch 'uq-strict-unknown-paired.json') --runs $scratch --combinations
 ```
+
+## Single-feature ablation table
+
+Run the matched transfer with single-feature removal enabled, then
+render paired differences using the full-feature reruns in that output.
+
+```powershell
+& $python -B scripts/matched_transfer.py $unsw $ton (Join-Path $scratch 'uq-matched-transfer-ablation.json') --ablate-one
+& $python -B paper/render_transfer_ablation.py --runs $scratch
+```

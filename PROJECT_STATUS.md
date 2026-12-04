@@ -386,3 +386,10 @@
 - Updated the discussion and conclusion to reflect the reproduced transfer
   and paired-decision results. Added an evidence map for RQ1 through RQ7
   with remaining evaluations and linked it from the README.
+
+## Paired feature ablation table
+
+- Generated directional differences for all five feature removals from
+  30 saved ablations and six baseline reruns. Validated fold coverage
+  and test support. Added the cross-direction OUT_BYTES sensitivity
+  and linked the table and generation commands.
