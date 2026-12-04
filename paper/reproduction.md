@@ -144,3 +144,10 @@ can verify both sets of margins and the replayed metrics.
 & $python -B scripts/strict_unknown_transfer.py $unsw $ton (Join-Path $scratch 'uq-strict-unknown-paired.json') --paired-transitions
 & $python -B paper/render_strict_unknown_transitions.py (Join-Path $scratch 'uq-strict-unknown-paired.json') --runs $scratch
 ```
+
+Generate the cohort-normalized transition figure after producing the paired
+aggregate above. Use Python 3.11 and Matplotlib 3.10.0.
+
+```powershell
+py -3.11 -B paper/render_strict_unknown_transition_figure.py (Join-Path $scratch 'uq-strict-unknown-paired.json') --runs $scratch
+```

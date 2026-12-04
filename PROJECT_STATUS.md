@@ -352,3 +352,10 @@
   score metric and matrix margins. Published only selected seed-averaged
   rates and code. Per-flow classifications were kept in memory and the
   aggregate replay JSON remained in a temporary local directory.
+
+## Paired decision transition figure
+
+- Added Figure 7 showing all decision pairs across both directions,
+  both families and both cohorts. Shared the archived-metric and
+  matrix-margin checks with the table renderer. The prior table
+  regenerated exactly and the figure preview was inspected.

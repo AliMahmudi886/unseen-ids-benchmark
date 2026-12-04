@@ -32,13 +32,9 @@ def verify_matrix(matrix, cohort, msp, distance):
     return total
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("paired", type=Path)
-    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
-    args = parser.parse_args()
-    msp, distance = load_paired(args.runs).values()
-    rows = json.loads(args.paired.read_text(encoding="utf-8"))["results"]
+def load_verified_transitions(paired, runs):
+    msp, distance = load_paired(runs).values()
+    rows = json.loads(paired.read_text(encoding="utf-8"))["results"]
     keyed = {(row["direction"], row["msp"]["held_out"], row["msp"]["seed"]): row for row in rows}
     if len(rows) != len(msp) or keyed.keys() != msp.keys():
         raise ValueError("missing or repeated paired folds")
@@ -55,6 +51,15 @@ def main():
                     raise ValueError(f"{key} {method} differs in {field}")
         for cohort in ("benign", "held_out"):
             verify_matrix(row["transitions"][cohort], cohort, msp[key], distance[key])
+    return keyed
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("paired", type=Path)
+    parser.add_argument("--runs", type=Path, default=ROOT / "runs")
+    args = parser.parse_args()
+    keyed = load_verified_transitions(args.paired, args.runs)
 
     print("# Paired decision transitions")
     print()
