@@ -67,3 +67,6 @@ Sources [UNSW-NB15 catalog](https://research.unsw.edu.au/projects/unsw-nb15-data
 and [NetFlow v3 conversion methodology](https://arxiv.org/html/2503.04404v3#S4.SS2).
 The source catalogs were checked on 2026-12-02. Artifact contents and join
 coverage were not verified in this step.
+
+See the [capture provenance pilot](capture_provenance.md) for the
+acquisition order, local record contract and verified fallback inventory.

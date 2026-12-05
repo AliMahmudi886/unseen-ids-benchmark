@@ -413,3 +413,9 @@
   The recursive reference comparison found zero differences and zero
   maximum absolute floating-point delta. The Markdown table and SVG
   matched the published versions. All 17 repository tests passed.
+
+## Capture provenance acquisition readiness
+
+- Checked local metadata filenames and verified the public AWS raw
+  listing contains ten dated directories. Added the local provenance
+  contract and acquisition order. No capture groups were qualified.
