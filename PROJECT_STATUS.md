@@ -419,3 +419,9 @@
 - Checked local metadata filenames and verified the public AWS raw
   listing contains ten dated directories. Added the local provenance
   contract and acquisition order. No capture groups were qualified.
+
+## Fallback object-level inventory
+
+- Verified ten capture archives and ten log archives from the public
+  AWS listing. Reconciled two candidate DoS dates with the official
+  schedule and recorded object sizes and the shared-victim caveat.

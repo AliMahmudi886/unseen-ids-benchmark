@@ -53,3 +53,29 @@ $listing.ListBucketResult.CommonPrefixes.Prefix
 [TON_IoT](https://research.unsw.edu.au/projects/toniot-datasets) ·
 [CSE-CIC-IDS2018 registry](https://registry.opendata.aws/cse-cic-ids2018/) ·
 [Eligibility protocol](protocol.md#confirmatory-group-eligibility)
+
+## CSE-CIC-IDS2018 pilot object inventory
+
+A non-truncated public S3 listing returned 20 nonempty objects under
+the raw prefix. Each of the ten dates has one capture archive and one
+log archive. Capture archives range from 38,535,667,707 to 59,093,922,810
+bytes. Log archives range from 140,178,796 to 236,732,757 bytes.
+
+The official schedule identifies two DoS dates suitable for an initial
+destination-provenance check.
+
+| Raw folder | Published DoS scenarios | Logs bytes | Capture bytes |
+| --- | --- | ---: | ---: |
+| Thursday-15-02-2018 | GoldenEye and Slowloris | 149,507,154 | 41,283,382,768 |
+| Friday-16-02-2018 | SlowHTTPTest and Hulk | 155,242,304 | 38,535,667,707 |
+
+Use the Friday logs as the first metadata sample and retain Thursday as
+a comparison. Before selecting captures, reconcile the clock convention,
+host identities and session boundaries against the publisher schedule.
+Both dates share a victim in the official schedule. Their dates
+therefore establish two inventory partitions, with independence of
+collection units still to be audited. The February 14 folder also
+contains scheduled attacks and cannot be treated as a benign-only day.
+
+[Official UNB schedule](https://www.unb.ca/cic/datasets/ids-2018.html) ·
+[AWS registry](https://registry.opendata.aws/cse-cic-ids2018/)
